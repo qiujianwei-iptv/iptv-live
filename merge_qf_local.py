@@ -3,7 +3,7 @@
 """
 秋风影视 · 云端本地包生成器（GitHub Actions 版）
 
-基线 qf_base.b64（gzip+base64 的 123 站定版配置）
+基线优先级：qf_base.json → qf_base.b64 → own_sites.json（仓库自有线路库）
 + 潇洒   https://9877.kstore.space/sun.json        （AES Hex 密文，用 jm.lli.vin 还原）
 + 王二小 http://tvbox.xn--4kq62z5rby2qupq9ub.top     （必须带 okhttp UA，响应头是图片）
 → 改名、分 jar、精确屏蔽、排序 → 写 tvbox_local.json
@@ -79,11 +79,36 @@ def http_get(url, ua=UA_OKHTTP):
         return r.read()
 
 
+OWN_SITES = "own_sites.json"
+
+
+def base_from_own_sites():
+    """仓库里的自有线路库（唯一真相，106 站）当基线：站点全部用 qf.jar（聚合 jar）"""
+    o = json.load(open(OWN_SITES, encoding="utf-8"))
+    xs = o.get("xs") or {}
+    sites = []
+    for s in xs.get("sites") or []:
+        n = {k: v for k, v in s.items() if k not in ("jar", "jarnote", "_origin", "_since")}
+        n.setdefault("type", 3)
+        n["jar"] = JAR_QF
+        sites.append(n)
+    cfg = {k: v for k, v in xs.items() if k != "sites"}
+    cfg["sites"] = sites
+    cfg["spider"] = JAR_QF
+    return cfg
+
+
 def load_base():
     if os.path.exists(BASE_JSON):
         return json.load(open(BASE_JSON, encoding="utf-8"))
-    raw = open(BASE_B64, encoding="utf-8").read().strip()
-    return json.loads(gzip.decompress(base64.b64decode(raw)).decode("utf-8"))
+    if os.path.exists(BASE_B64):
+        raw = open(BASE_B64, encoding="utf-8").read().strip()
+        return json.loads(gzip.decompress(base64.b64decode(raw)).decode("utf-8"))
+    if os.path.exists(OWN_SITES):
+        cfg = base_from_own_sites()
+        print(f"基线改用仓库自有线路库 {OWN_SITES}：{len(cfg['sites'])} 站")
+        return cfg
+    raise SystemExit(f"❌ 找不到基线：{BASE_JSON} / {BASE_B64} / {OWN_SITES} 都没有")
 
 
 def fetch_xiaosa():
