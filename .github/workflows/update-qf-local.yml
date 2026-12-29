@@ -2,12 +2,14 @@ name: 秋风影视本地包（云端每日）
 
 # 每天 06:00（北京）= 22:00 UTC 生成并提交 tvbox_local.json
 # 秋风影视「🔄 线路包更新」硬编码拉的就是这份文件，所以电视上点它就能拿到最新站点表
-# 需要手动补跑时，在 Actions 页面点 Run workflow
+# 需要手动补跑时，在 Actions 页面点 Run workflow，或改一下 trigger-qf-local.txt 提交即可
 on:
   schedule:
-    - cron: "*/5 * * * *"
     - cron: "0 22 * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - trigger-qf-local.txt
 
 permissions:
   contents: write
