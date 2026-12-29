@@ -1,0 +1,10 @@
+python: Python 3.11.18
+pwd: /home/runner/work/iptv-live/iptv-live
+--- 基线 ---
+curl: (55) OpenSSL SSL_read: OpenSSL/3.5.5: error:0A000126:SSL routines::unexpected eof while reading, errno 0
+base curl code: 302
+--- 脚本 ---
+py curl code: 200
+--- 文件 ---
+ls: cannot access 'qf_base.json': No such file or directory
+-rw-r--r-- 1 runner runner 9219 Dec 29 04:08 merge_qf_local.py
