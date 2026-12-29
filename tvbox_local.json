@@ -1251,18 +1251,6 @@
       "jar": "clan://localhost/tvbox/xiaosa.jar"
     },
     {
-      "key": "荐片",
-      "name": "清爽·荐片",
-      "api": "csp_JianPian",
-      "type": 3,
-      "ext": {
-        "site": [
-          "https://www.zxfmj.com"
-        ]
-      },
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
       "key": "美剧迷",
       "name": "清爽·美剧迷",
       "type": 3,
@@ -1475,50 +1463,6 @@
       "jar": "clan://localhost/tvbox/xiaosa.jar"
     },
     {
-      "key": "呦呦DJ",
-      "name": "清爽·呦呦",
-      "type": 3,
-      "api": "csp_Djuu",
-      "searchable": 1,
-      "quickSearch": 0,
-      "changeable": 0,
-      "style": {
-        "type": "list"
-      },
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "蜻蜓FM",
-      "name": "清爽·蜻蜓",
-      "type": 3,
-      "api": "csp_QingtingFM",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "style": {
-        "type": "list"
-      },
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "少儿教育",
-      "name": "清爽·少儿",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "ext": {
-        "json": "https://pizazz.us.ci/education/json/SEJY.json",
-        "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
-      },
-      "style": {
-        "type": "rect",
-        "ratio": 1.618
-      },
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
       "key": "小学课堂",
       "name": "清爽·小学",
       "type": 3,
@@ -1548,53 +1492,6 @@
         "json": "https://pizazz.us.ci/education/json/CZKT.json",
         "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
       },
-      "style": {
-        "type": "rect",
-        "ratio": 1.618
-      },
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "高中课堂",
-      "name": "清爽·高中",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "ext": {
-        "json": "https://pizazz.us.ci/education/json/GZKT.json",
-        "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
-      },
-      "style": {
-        "type": "rect",
-        "ratio": 1.618
-      },
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "急救教学",
-      "name": "清爽·急救",
-      "type": 3,
-      "api": "csp_FirstAid",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "style": {
-        "type": "rect",
-        "ratio": 3.8
-      },
-      "gridview": "0-0-4.1",
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "养生堂",
-      "name": "清爽·养生",
-      "type": 3,
-      "api": "csp_YST",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
       "style": {
         "type": "rect",
         "ratio": 1.618
@@ -1989,37 +1886,6 @@
       "jar": "clan://localhost/tvbox/wangerxiao.jar"
     },
     {
-      "key": "MusicAiTangDou",
-      "name": "放牛·跳舞教学",
-      "type": 3,
-      "api": "csp_MusicAiTangDouGuard",
-      "searchable": 1,
-      "changeable": 0,
-      "style": {
-        "type": "rect",
-        "ratio": 2
-      },
-      "jar": "clan://localhost/tvbox/wangerxiao.jar"
-    },
-    {
-      "key": "MusicAiQingTing",
-      "name": "放牛·蜻蜓电台",
-      "type": 3,
-      "api": "csp_MusicAiQingTingGuard",
-      "searchable": 1,
-      "changeable": 0,
-      "jar": "clan://localhost/tvbox/wangerxiao.jar"
-    },
-    {
-      "key": "MusicAiLunHui",
-      "name": "放牛·轮回舞曲",
-      "type": 3,
-      "api": "csp_MusicAiLunHuiGuard",
-      "searchable": 1,
-      "changeable": 0,
-      "jar": "clan://localhost/tvbox/wangerxiao.jar"
-    },
-    {
       "key": "FakeAi115Share",
       "name": "放牛·115分享",
       "type": 3,
@@ -2087,23 +1953,6 @@
       },
       "ext": {
         "json": "https://support-chat.rongcloud.cn/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkE9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--47a8ff0e68559a89a9a75b37d09a2b0854dc5a8a/bili001.txt"
-      },
-      "jar": "clan://localhost/tvbox/wangerxiao.jar"
-    },
-    {
-      "key": "高中教育",
-      "name": "放牛·高中课堂",
-      "type": 3,
-      "api": "csp_BiliGuard",
-      "style": {
-        "type": "rect",
-        "ratio": 1.597
-      },
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "ext": {
-        "json": "https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaImage/345A587_773_gaozhong_20250828171449997newMediaImage.txt"
       },
       "jar": "clan://localhost/tvbox/wangerxiao.jar"
     },
