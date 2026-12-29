@@ -7,7 +7,7 @@
   潇洒   https://9877.kstore.space/sun.json        （AES Hex 密文，用 jm.lli.vin 还原）
   王二小 http://tvbox.xn--4kq62z5rby2qupq9ub.top     （必须带 okhttp UA，响应头是图片）
 只保留 4 个自己的框架站（秋风线路 / 配置 • 中心 / 本地 • 视频 / 🔄 线路包更新），
-再改名、分 jar、精确屏蔽、排序 → 写 tvbox_local.json
+再改名、分 jar、同名去重、精确屏蔽、排序 → 写 tvbox_local.json
 
 tvbox_local.json 正是秋风影视「🔄 线路包更新」硬编码去拉的地址
 （raw.githubusercontent.com/qiujianwei-iptv/iptv-live/main/tvbox_local.json），
@@ -196,6 +196,34 @@ def merge_upstream(sites, seen, rename, jar, tag, log):
     return out
 
 
+def line_name(name):
+    """同名线路去重用的归一化名：去掉 清爽·/放牛· 前缀、4K 标识和标点"""
+    t = re.sub(r"^(清爽|放牛)·", "", name or "")
+    t = re.sub(r"(?i)4k", "", t)
+    return re.sub(r"[^\u4e00-\u9fa5A-Za-z0-9]", "", t)
+
+
+def dedupe_same_line(sites, log):
+    """同一家线路被两家上游各挂一条（清爽·木偶4K / 放牛·木偶4K），只留一条"""
+    pick, dropped = {}, []
+    for s in sites:
+        ln = line_name(str(s.get("name") or "")) or str(s.get("name") or "")
+        if ln not in pick:
+            pick[ln] = s
+            continue
+        kept = pick[ln]
+        if "4K" in str(s.get("name") or "") and "4K" not in str(kept.get("name") or ""):
+            dropped.append(f"{kept.get('name')}→{s.get('name')}")
+            pick[ln] = s
+        else:
+            dropped.append(f"{s.get('name')}(与{kept.get('name')}重复)")
+    if dropped:
+        log.append(f"同名线路去重 {len(dropped)} 条：" + "；".join(dropped))
+    else:
+        log.append("同名线路去重：本次无重复")
+    return list(pick.values())
+
+
 def main():
     log = []
     cfg = config_container()
@@ -245,7 +273,7 @@ def main():
         json.dump(watch, open(JAR_WATCH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
     fixed = [dict(s, jar=JAR_QF) for s in FIXED_SITES]
-    allsites = new_x + new_w
+    allsites = dedupe_same_line(new_x + new_w, log)
     four_k = [s for s in allsites if "4K" in str(s.get("name") or "")]
     others = [s for s in allsites if "4K" not in str(s.get("name") or "")]
 
@@ -258,6 +286,9 @@ def main():
     if len(keys) != len(set(keys)):
         raise SystemExit("❌ 存在重复 key，拒绝提交")
 
+    nq = sum(1 for s in ordered if str(s.get("name") or "").startswith("清爽·"))
+    nf = sum(1 for s in ordered if str(s.get("name") or "").startswith("放牛·"))
+
     out = dict(cfg)
     out["spider"] = JAR_QF
     out["sites"] = ordered
@@ -266,7 +297,7 @@ def main():
         json.dump(out, f, ensure_ascii=False, indent=2)
 
     log.append(f"产出 {OUT_FILE}：{len(ordered)} 站"
-               f"（清爽 {len(new_x)} / 放牛 {len(new_w)} / 4K {len(four_k)}）")
+               f"（清爽 {nq} / 放牛 {nf} / 4K {len(four_k)}）")
     print("\n".join(log))
 
     if len(ordered) < 120:
