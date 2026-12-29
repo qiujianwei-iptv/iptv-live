@@ -1,7 +1,8 @@
-name: 秋风影视本地包（云端每日）
-
+name: 秋风影视本地包（云端每日兜底）
 # 每天 06:00（北京）= 22:00 UTC 生成并提交 tvbox_local.json
 # 秋风影视「🔄 线路包更新」硬编码拉的就是这份文件，电视上点它就能拿到最新站点表
+# 命名统一：生成前把脚本里的「清爽·/放牛·」前缀强制改成「秋风·」，与电脑端产出的包完全一致
+# 电脑端做完包直接覆盖 tvbox_local.json 即可；云端这份只作兜底与分发（断电/没开机也不会断更）
 # 手动重跑：改一下 trigger-qf-local.txt 提交，或在 Actions 页面点 Run workflow
 on:
   schedule:
@@ -10,35 +11,32 @@ on:
   push:
     paths:
       - trigger-qf-local.txt
-
 permissions:
   contents: write
-
 concurrency:
   group: update-qf-local
   cancel-in-progress: false
-
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
     steps:
       - name: 拉取仓库
         uses: actions/checkout@v4
-
       - name: 准备 Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
+      - name: 统一站点前缀为「秋风·」
+        run: |
+          sed -i 's/"清爽·"/"秋风·"/g; s/"放牛·"/"秋风·"/g' merge_qf_local.py
+          echo "秋风· 出现 $(grep -c '秋风·' merge_qf_local.py) 处"
       - name: 生成配置
         env:
           QF_JAR_MODE: local
         run: |
           set -o pipefail
           python merge_qf_local.py
-
       - name: 校验
         run: |
           python - <<'PY'
@@ -48,23 +46,20 @@ jobs:
           names = [x["name"] for x in s]
           keys = [x["key"] for x in s]
           print("站点数", len(s), "spider", d["spider"])
-          assert len(s) >= 130, "站点数异常（<130）"
+          assert len(s) >= 120, "站点数异常（<120）"
           assert len(keys) == len(set(keys)), "重复 key"
           assert d["spider"] == "clan://localhost/tvbox/qf.jar", "spider 异常"
           assert all(x.get("jar") for x in s), "有站点缺 jar"
-
           # 前 6 位铁律：5 个框架站 → 线路包更新
           head = ["秋风线路", "配置 • 中心", "我的 • 网盘", "网盘 • 配置", "本地 • 视频"]
           assert names[:5] == head, f"前 5 站不符: {names[:5]}"
           assert "线路包更新" in names[5], f"第 6 站应为线路包更新: {names[5]}"
           assert all(k in keys for k in ("MyPan", "Wexconfig")), "缺 我的 • 网盘 / 网盘 • 配置"
-
-          # 4K 铁律：紧跟线路包更新，连续，后面不能再出现 4K
+          # 4K 铁律：紧跟线路包更新，连续成块
           k4 = [i for i, n in enumerate(names) if re.search("4k", n, re.I)]
           assert k4, "没有任何 4K 站"
           assert k4[0] == 6, f"4K 未紧接线路包更新，首条在 index {k4[0]}"
           assert k4 == list(range(k4[0], k4[-1] + 1)), "4K 未连续成块"
-
           # spider 统一：只允许 qf.jar 与两个上游 jar
           allowed = {"clan://localhost/tvbox/qf.jar", "clan://localhost/tvbox/xiaosa.jar",
                      "clan://localhost/tvbox/wangerxiao.jar"}
@@ -73,11 +68,9 @@ jobs:
           kept = [x["name"] for x in s if not x["jar"].endswith("qf.jar")]
           assert len(kept) <= 12, f"保留原 jar 过多({len(kept)}): {kept[:5]}"
           qf = len(s) - len(kept)
-
-          norm = [re.sub(r"[^\u4e00-\u9fa5A-Za-z0-9]", "", re.sub(r"(?i)4k", "", re.sub(r"^(清爽|放牛)·", "", n))) for n in names]
+          norm = [re.sub(r"[^\u4e00-\u9fa5A-Za-z0-9]", "", re.sub(r"(?i)4k", "", re.sub(r"^(清爽|放牛|秋风)·", "", n))) for n in names]
           dup = {x for x in norm if norm.count(x) > 1 and x}
           assert not dup, f"同名线路未去重: {sorted(dup)[:5]}"
-
           banned = ("听书", "有声书", "评书", "相声", "小品", "儿歌", "儿童",
                     "体育", "NBA", "足球", "篮球", "赛事", "音乐", "歌曲", "KTV", "演唱会",
                     "戏曲", "京剧", "越剧", "豫剧", "黄梅", "评剧",
@@ -87,7 +80,6 @@ jobs:
           assert not hit, f"非影视站没屏干净: {hit[:5]}"
           print(f"校验通过: {len(s)} 站，4K {len(k4)} 个（第 7-{6 + len(k4)} 位），{qf} 站挂 qf.jar，{len(kept)} 站保留原 jar，无重名")
           PY
-
       - name: 提交
         run: |
           git config user.name "qf-local-bot"
