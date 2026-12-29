@@ -339,6 +339,32 @@
       "jar": "clan://localhost/tvbox/qf.jar"
     },
     {
+      "key": "AiNewDuoDuo",
+      "name": "放牛·多多4K",
+      "type": 3,
+      "api": "csp_AiNewDuoDuoGuard",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0,
+      "jar": "clan://localhost/tvbox/wangerxiao.jar"
+    },
+    {
+      "key": "茉莉",
+      "name": "清爽·茉莉4K",
+      "type": 3,
+      "api": "csp_HDmoli",
+      "searchable": 1,
+      "quickSearch": 1,
+      "ext": {
+        "site": [
+          "https://www.hdmoli.com",
+          "https://www.hdmoli.pro"
+        ]
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
       "key": "玩偶",
       "name": "清爽·玩偶4K",
       "type": 3,
@@ -519,22 +545,6 @@
       "jar": "clan://localhost/tvbox/xiaosa.jar"
     },
     {
-      "key": "茉莉",
-      "name": "清爽·茉莉4K",
-      "type": 3,
-      "api": "csp_HDmoli",
-      "searchable": 1,
-      "quickSearch": 1,
-      "ext": {
-        "site": [
-          "https://www.hdmoli.com",
-          "https://www.hdmoli.pro"
-        ]
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
       "key": "泡沫",
       "name": "清爽·泡沫4K",
       "type": 3,
@@ -658,46 +668,6 @@
       "jar": "clan://localhost/tvbox/xiaosa.jar"
     },
     {
-      "key": "AiQwMkv",
-      "name": "放牛·七味4K",
-      "type": 3,
-      "api": "csp_AiQwMkvGuard",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "jar": "clan://localhost/tvbox/wangerxiao.jar"
-    },
-    {
-      "key": "AiNewHuBan",
-      "name": "放牛·虎斑4K",
-      "type": 3,
-      "api": "csp_AiNewHuBanGuard",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "jar": "clan://localhost/tvbox/wangerxiao.jar"
-    },
-    {
-      "key": "AiNewMuOu",
-      "name": "放牛·木偶4K",
-      "type": 3,
-      "api": "csp_AiNewMuOuGuard",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "jar": "clan://localhost/tvbox/wangerxiao.jar"
-    },
-    {
-      "key": "AiNewDuoDuo",
-      "name": "放牛·多多4K",
-      "type": 3,
-      "api": "csp_AiNewDuoDuoGuard",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "jar": "clan://localhost/tvbox/wangerxiao.jar"
-    },
-    {
       "key": "AiNewKuaiYing",
       "name": "放牛·快影4K",
       "type": 3,
@@ -722,16 +692,6 @@
       "name": "放牛·剧透4K",
       "type": 3,
       "api": "csp_AiNewJuTouGuard",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "jar": "clan://localhost/tvbox/wangerxiao.jar"
-    },
-    {
-      "key": "AiNewLibvio",
-      "name": "放牛·立播4K",
-      "type": 3,
-      "api": "csp_AiNewLibvioGuard",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
@@ -851,24 +811,6 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "多多",
-      "name": "清爽·多多",
-      "type": 3,
-      "api": "csp_YunDuo",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": {
-        "host": "https://dduotv.com",
-        "id": "WF-2c064bc5b3400788f31b848849bc3a60f835423ba2dfe69d7ea93974c216e4f2",
-        "dev": "com.web.player",
-        "sk": "WEB-50a8e9c84a1dc05669a692ded99a2dac46527229e607a7be15db88dbc59059d1",
-        "x_client": "8f3d2a1c7b6e5d4c9a0b1f2e3d4c5b6a",
-        "web-sign": "ddtvf65f3a83d8d9ad6f"
-      },
       "jar": "clan://localhost/tvbox/xiaosa.jar"
     },
     {
@@ -1051,21 +993,6 @@
       "jar": "clan://localhost/tvbox/xiaosa.jar"
     },
     {
-      "key": "茉莉Get",
-      "name": "清爽·茉莉",
-      "type": 3,
-      "api": "csp_AppGet",
-      "searchable": 1,
-      "changeable": 1,
-      "ext": {
-        "site": "https://allinadmin.oss-cn-hangzhou.aliyuncs.com/bk/9.txt",
-        "dataKey": "88689667dce61725",
-        "dataIv": "88689667dce61725",
-        "ua": "ExoPlayerLib/2.18.1"
-      },
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
       "key": "ACFun",
       "name": "清爽·ACFun",
       "type": 3,
@@ -1095,24 +1022,6 @@
       },
       "ext": {
         "n": "哔哩合集",
-        "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
-      },
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "哔哩视频",
-      "name": "清爽·哔哩",
-      "type": 3,
-      "api": "csp_BiliYS",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 0,
-      "changeable": 0,
-      "style": {
-        "type": "rect",
-        "ratio": 1.433
-      },
-      "ext": {
         "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
       },
       "jar": "clan://localhost/tvbox/xiaosa.jar"
