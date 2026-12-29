@@ -1,0 +1,82 @@
+name: 秋风影视本地包（云端每日）
+
+# 每天 06:00（北京）= 22:00 UTC 生成并提交 tvbox_local.json
+# 秋风影视「🔄 线路包更新」硬编码拉的就是这份文件，所以电视上点它就能拿到最新站点表
+# 需要手动补跑时，在 Actions 页面点 Run workflow
+on:
+  schedule:
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-qf-local
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # 首次运行仓库里还没有基线和脚本时，从发布链接取一次；之后都用仓库里的版本
+      - name: 首次引导
+        env:
+          BASE_URL: https://aka.doubaocdn.com/s/yUxkPtFKKf
+          PY_URL: https://aka.doubaocdn.com/s/LlIdzQvLs8
+        run: |
+          set -e
+          [ -f qf_base.json ] || curl -fsSL "$BASE_URL" -o qf_base.json
+          [ -f merge_qf_local.py ] || curl -fsSL "$PY_URL" -o merge_qf_local.py
+          python -c "import json;d=json.load(open('qf_base.json',encoding='utf-8'));print('基线站点数',len(d['sites']))"
+          ls -l qf_base.json merge_qf_local.py
+
+      - name: 生成配置
+        env:
+          QF_JAR_MODE: local
+        run: python merge_qf_local.py
+
+      - name: 校验
+        run: |
+          python - <<'PY'
+          import json
+          d = json.load(open("tvbox_local.json", encoding="utf-8"))
+          s = d["sites"]
+          assert len(s) >= 150, f"站点数异常: {len(s)}"
+          keys = [x["key"] for x in s]
+          assert len(keys) == len(set(keys)), "存在重复 key"
+          assert d["spider"] == "clan://localhost/tvbox/qf.jar", "spider 异常"
+          assert all(x.get("jar") for x in s), "有站点缺 jar"
+          names = [x["name"] for x in s]
+          assert names[0] == "秋风线路", "首站必须是秋风线路"
+          assert any("线路包更新" in n for n in names[:6]), "线路包更新必须在前 6 位"
+          k4 = [i for i, n in enumerate(names) if "4K" in n]
+          assert k4 and k4[0] > 3 and k4 == list(range(k4[0], k4[-1] + 1)), "4K 站点未连续成块"
+          print(f"校验通过: {len(s)} 站，4K {len(k4)} 个")
+          PY
+
+      - name: 提交
+        run: |
+          git config user.name "qf-local-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add tvbox_local.json
+          [ -f qf_base.json ] && git add qf_base.json || true
+          [ -f merge_qf_local.py ] && git add merge_qf_local.py || true
+          [ -f jar_watch.json ] && git add jar_watch.json || true
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "本次无变化，跳过提交"
+            exit 0
+          fi
+          N=$(python -c "import json;print(len(json.load(open('tvbox_local.json',encoding='utf-8'))['sites']))")
+          git commit -m "云端本地包：${N} 站 $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git push
