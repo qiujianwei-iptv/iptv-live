@@ -144,7 +144,11 @@ def blocked_reason(site):
 
 
 def rename_xiaosa(name):
-    head = re.split(r"•", name or "", maxsplit=1)[0].strip() or (name or "").strip()
+    raw = name or ""
+    head = re.split(r"•", raw, maxsplit=1)[0].strip() or raw.strip()
+    # 「快映 • 4K」这类改名后会把 4K 标识切掉，导致它排不进 4K 连续块，这里补回来
+    if "4K" in raw.upper() and "4K" not in head.upper():
+        head += "4K"
     return "清爽·" + head
 
 
