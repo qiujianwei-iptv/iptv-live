@@ -366,7 +366,7 @@
     },
     {
       "key": "AiNewDuoDuo",
-      "name": "放牛·多多4K",
+      "name": "秋风·多多4K",
       "type": 3,
       "api": "csp_AiNewDuoDuoGuard",
       "searchable": 1,
@@ -376,7 +376,7 @@
     },
     {
       "key": "茉莉",
-      "name": "清爽·茉莉4K",
+      "name": "秋风·茉莉4K",
       "type": 3,
       "api": "csp_HDmoli",
       "searchable": 1,
@@ -392,7 +392,7 @@
     },
     {
       "key": "玩偶",
-      "name": "清爽·玩偶4K",
+      "name": "秋风·玩偶4K",
       "type": 3,
       "api": "csp_Wogg",
       "searchable": 1,
@@ -412,7 +412,7 @@
     },
     {
       "key": "快映",
-      "name": "清爽·快映4K",
+      "name": "秋风·快映4K",
       "type": 3,
       "api": "csp_PanWebShare",
       "searchable": 1,
@@ -430,7 +430,7 @@
     },
     {
       "key": "木偶",
-      "name": "清爽·木偶4K",
+      "name": "秋风·木偶4K",
       "type": 3,
       "api": "csp_PanWebShare",
       "searchable": 1,
@@ -450,7 +450,7 @@
     },
     {
       "key": "闪电",
-      "name": "清爽·闪电4K",
+      "name": "秋风·闪电4K",
       "type": 3,
       "api": "csp_PanWebShare",
       "searchable": 1,
@@ -468,7 +468,7 @@
     },
     {
       "key": "虎斑",
-      "name": "清爽·虎斑4K",
+      "name": "秋风·虎斑4K",
       "type": 3,
       "api": "csp_PanWebShare",
       "searchable": 1,
@@ -486,7 +486,7 @@
     },
     {
       "key": "花卷",
-      "name": "清爽·花卷4K",
+      "name": "秋风·花卷4K",
       "type": 3,
       "api": "csp_PanWebShareHJ",
       "searchable": 1,
@@ -504,7 +504,7 @@
     },
     {
       "key": "种子",
-      "name": "清爽·种子4K",
+      "name": "秋风·种子4K",
       "type": 3,
       "api": "csp_SeedHub",
       "searchable": 1,
@@ -521,7 +521,7 @@
     },
     {
       "key": "七味",
-      "name": "清爽·七味4K",
+      "name": "秋风·七味4K",
       "type": 3,
       "api": "csp_Qiwei",
       "searchable": 1,
@@ -540,7 +540,7 @@
     },
     {
       "key": "立播",
-      "name": "清爽·立播4K",
+      "name": "秋风·立播4K",
       "type": 3,
       "api": "csp_Libvio",
       "searchable": 1,
@@ -557,7 +557,7 @@
     },
     {
       "key": "指南",
-      "name": "清爽·指南4K",
+      "name": "秋风·指南4K",
       "type": 3,
       "api": "csp_4KZhinan",
       "searchable": 1,
@@ -572,7 +572,7 @@
     },
     {
       "key": "泡沫",
-      "name": "清爽·泡沫4K",
+      "name": "秋风·泡沫4K",
       "type": 3,
       "api": "csp_Pomo",
       "searchable": 1,
@@ -591,7 +591,7 @@
     },
     {
       "key": "六维",
-      "name": "清爽·六维4K",
+      "name": "秋风·六维4K",
       "type": 3,
       "api": "csp_New6v",
       "searchable": 1,
@@ -607,7 +607,7 @@
     },
     {
       "key": "港湾",
-      "name": "清爽·港湾4K",
+      "name": "秋风·港湾4K",
       "type": 3,
       "api": "csp_DianYingG",
       "searchable": 1,
@@ -623,7 +623,7 @@
     },
     {
       "key": "搬运",
-      "name": "清爽·搬运4K",
+      "name": "秋风·搬运4K",
       "type": 3,
       "api": "csp_BanYunDao",
       "searchable": 1,
@@ -633,7 +633,7 @@
     },
     {
       "key": "爱盼",
-      "name": "清爽·爱盼4K",
+      "name": "秋风·爱盼4K",
       "type": 3,
       "api": "csp_AiPan",
       "searchable": 1,
@@ -643,7 +643,7 @@
     },
     {
       "key": "移动",
-      "name": "清爽·移动4K",
+      "name": "秋风·移动4K",
       "type": 3,
       "api": "csp_Yidong4K",
       "searchable": 1,
@@ -653,7 +653,7 @@
     },
     {
       "key": "即刻",
-      "name": "清爽·即刻4K",
+      "name": "秋风·即刻4K",
       "type": 3,
       "api": "csp_Jike",
       "searchable": 1,
@@ -667,7 +667,7 @@
     },
     {
       "key": "双星",
-      "name": "清爽·双星4K",
+      "name": "秋风·双星4K",
       "type": 3,
       "api": "csp_ShuangXing",
       "searchable": 1,
@@ -681,7 +681,7 @@
     },
     {
       "key": "卡卡",
-      "name": "清爽·卡卡4K",
+      "name": "秋风·卡卡4K",
       "type": 3,
       "api": "csp_KKPan",
       "searchable": 1,
@@ -695,7 +695,7 @@
     },
     {
       "key": "AiNewKuaiYing",
-      "name": "放牛·快影4K",
+      "name": "秋风·快影4K",
       "type": 3,
       "api": "csp_AiNewKuaiYingGuard",
       "searchable": 1,
@@ -705,7 +705,7 @@
     },
     {
       "key": "AiNewLaBi",
-      "name": "放牛·蜡笔4K",
+      "name": "秋风·蜡笔4K",
       "type": 3,
       "api": "csp_AiNewLaBiGuard",
       "searchable": 1,
@@ -715,7 +715,7 @@
     },
     {
       "key": "AiNewJuTou",
-      "name": "放牛·剧透4K",
+      "name": "秋风·剧透4K",
       "type": 3,
       "api": "csp_AiNewJuTouGuard",
       "searchable": 1,
@@ -725,7 +725,7 @@
     },
     {
       "key": "原盘",
-      "name": "放牛·原盘4K",
+      "name": "秋风·原盘4K",
       "type": 3,
       "api": "csp_AiNewZhiNan4KGuard",
       "searchable": 1,
@@ -735,7 +735,7 @@
     },
     {
       "key": "AiPan1Me",
-      "name": "放牛·盘迷4K",
+      "name": "秋风·盘迷4K",
       "type": 3,
       "api": "csp_AiPan1MeGuard",
       "searchable": 1,
@@ -745,7 +745,7 @@
     },
     {
       "key": "AiNewYiDong4K",
-      "name": "放牛·逸动4K",
+      "name": "秋风·逸动4K",
       "type": 3,
       "api": "csp_AiNewYiDong4KGuard",
       "searchable": 1,
@@ -755,7 +755,7 @@
     },
     {
       "key": "Emby",
-      "name": "放牛·Emby4K",
+      "name": "秋风·Emby4K",
       "type": 3,
       "api": "csp_EmbyGuard",
       "searchable": 1,
@@ -765,7 +765,7 @@
     },
     {
       "key": "Emby001",
-      "name": "放牛·Emby0014K",
+      "name": "秋风·Emby0014K",
       "type": 3,
       "api": "csp_EmbyDiyGuard",
       "searchable": 1,
@@ -778,7 +778,7 @@
     },
     {
       "key": "热播影视",
-      "name": "清爽·热播",
+      "name": "秋风·热播",
       "type": 3,
       "api": "csp_AppRJ",
       "searchable": 1,
@@ -791,7 +791,7 @@
     },
     {
       "key": "一起影视",
-      "name": "清爽·一起",
+      "name": "秋风·一起",
       "type": 3,
       "api": "csp_AppYQK",
       "searchable": 1,
@@ -801,7 +801,7 @@
     },
     {
       "key": "天鹅",
-      "name": "清爽·天鹅",
+      "name": "秋风·天鹅",
       "type": 3,
       "api": "csp_AppTe",
       "searchable": 1,
@@ -811,7 +811,7 @@
     },
     {
       "key": "看么",
-      "name": "清爽·看么",
+      "name": "秋风·看么",
       "type": 3,
       "api": "csp_KanJuMe",
       "searchable": 1,
@@ -821,7 +821,7 @@
     },
     {
       "key": "咕噜",
-      "name": "清爽·咕噜",
+      "name": "秋风·咕噜",
       "type": 3,
       "api": "csp_Gulu",
       "searchable": 1,
@@ -831,7 +831,7 @@
     },
     {
       "key": "韩圈",
-      "name": "清爽·韩圈",
+      "name": "秋风·韩圈",
       "type": 3,
       "api": "csp_Hxq",
       "searchable": 1,
@@ -841,7 +841,7 @@
     },
     {
       "key": "师兄",
-      "name": "清爽·师兄",
+      "name": "秋风·师兄",
       "type": 3,
       "api": "csp_AppV7",
       "ext": {
@@ -860,7 +860,7 @@
     },
     {
       "key": "剧圈99",
-      "name": "清爽·剧圈",
+      "name": "秋风·剧圈",
       "type": 3,
       "api": "csp_App99",
       "ext": {
@@ -875,7 +875,7 @@
     },
     {
       "key": "半日99",
-      "name": "清爽·半日",
+      "name": "秋风·半日",
       "type": 3,
       "api": "csp_App99",
       "ext": {
@@ -890,7 +890,7 @@
     },
     {
       "key": "天堂",
-      "name": "清爽·天堂",
+      "name": "秋风·天堂",
       "type": 3,
       "api": "csp_AppDrama",
       "searchable": 1,
@@ -911,7 +911,7 @@
     },
     {
       "key": "橘汁",
-      "name": "清爽·橘汁",
+      "name": "秋风·橘汁",
       "type": 3,
       "api": "csp_AppDrama",
       "searchable": 1,
@@ -932,7 +932,7 @@
     },
     {
       "key": "华谊",
-      "name": "清爽·华谊",
+      "name": "秋风·华谊",
       "type": 3,
       "api": "csp_AppDrama",
       "searchable": 1,
@@ -953,7 +953,7 @@
     },
     {
       "key": "苹果",
-      "name": "清爽·苹果",
+      "name": "秋风·苹果",
       "type": 3,
       "api": "csp_AppDrama",
       "searchable": 1,
@@ -974,7 +974,7 @@
     },
     {
       "key": "蓝鹰",
-      "name": "清爽·蓝鹰",
+      "name": "秋风·蓝鹰",
       "type": 3,
       "api": "csp_AppQi",
       "searchable": 1,
@@ -990,7 +990,7 @@
     },
     {
       "key": "蓝鸟",
-      "name": "清爽·蓝鸟",
+      "name": "秋风·蓝鸟",
       "type": 3,
       "api": "csp_AppQi",
       "searchable": 1,
@@ -1006,7 +1006,7 @@
     },
     {
       "key": "星缘",
-      "name": "清爽·星梦",
+      "name": "秋风·星梦",
       "type": 3,
       "api": "csp_AppGet",
       "searchable": 1,
@@ -1020,7 +1020,7 @@
     },
     {
       "key": "ACFun",
-      "name": "清爽·ACFun",
+      "name": "秋风·ACFun",
       "type": 3,
       "api": "csp_ACFun",
       "searchable": 1,
@@ -1035,7 +1035,7 @@
     },
     {
       "key": "哔哩合集",
-      "name": "清爽·哔哩",
+      "name": "秋风·哔哩",
       "type": 3,
       "api": "csp_Bili",
       "searchable": 1,
@@ -1054,14 +1054,14 @@
     },
     {
       "key": "三六零",
-      "name": "清爽·三六零",
+      "name": "秋风·三六零",
       "type": 3,
       "api": "csp_SP360",
       "jar": "clan://localhost/tvbox/qf.jar"
     },
     {
       "key": "七猫短剧",
-      "name": "清爽·七猫",
+      "name": "秋风·七猫",
       "type": 3,
       "api": "csp_ShortQimao",
       "genre": "shortdrama",
@@ -1069,7 +1069,7 @@
     },
     {
       "key": "河马短剧",
-      "name": "清爽·河马",
+      "name": "秋风·河马",
       "type": 3,
       "api": "csp_ShortHema",
       "genre": "shortdrama",
@@ -1077,7 +1077,7 @@
     },
     {
       "key": "围观短剧",
-      "name": "清爽·围观",
+      "name": "秋风·围观",
       "type": 3,
       "api": "csp_ShortWeiguan",
       "genre": "shortdrama",
@@ -1085,7 +1085,7 @@
     },
     {
       "key": "好看短剧",
-      "name": "清爽·好看",
+      "name": "秋风·好看",
       "type": 3,
       "api": "csp_ShortHaokan",
       "genre": "shortdrama",
@@ -1093,7 +1093,7 @@
     },
     {
       "key": "星芽短剧",
-      "name": "清爽·星芽",
+      "name": "秋风·星芽",
       "type": 3,
       "api": "csp_ShortXingya",
       "genre": "shortdrama",
@@ -1101,28 +1101,28 @@
     },
     {
       "key": "看剧",
-      "name": "清爽·看剧",
+      "name": "秋风·看剧",
       "type": 3,
       "api": "csp_KanJuAI",
       "jar": "clan://localhost/tvbox/qf.jar"
     },
     {
       "key": "懂片",
-      "name": "清爽·懂片",
+      "name": "秋风·懂片",
       "type": 3,
       "api": "csp_DongPian",
       "jar": "clan://localhost/tvbox/qf.jar"
     },
     {
       "key": "星辰影视",
-      "name": "清爽·星辰",
+      "name": "秋风·星辰",
       "type": 3,
       "api": "csp_XingChen",
       "jar": "clan://localhost/tvbox/qf.jar"
     },
     {
       "key": "旺旺影视",
-      "name": "清爽·旺旺",
+      "name": "秋风·旺旺",
       "type": 3,
       "api": "csp_Wwys",
       "ext": "https://vip.wwgz.cn:5200",
@@ -1130,14 +1130,14 @@
     },
     {
       "key": "独播影视",
-      "name": "清爽·独播",
+      "name": "秋风·独播",
       "type": 3,
       "api": "csp_Duboku",
       "jar": "clan://localhost/tvbox/qf.jar"
     },
     {
       "key": "瓜子影视",
-      "name": "清爽·瓜子",
+      "name": "秋风·瓜子",
       "type": 3,
       "api": "csp_Gz360",
       "ext": {
@@ -1157,7 +1157,7 @@
     },
     {
       "key": "厂长影视",
-      "name": "清爽·厂长",
+      "name": "秋风·厂长",
       "type": 3,
       "api": "csp_Czsapp",
       "searchable": 1,
@@ -1168,7 +1168,7 @@
     },
     {
       "key": "金牌影视",
-      "name": "清爽·金牌",
+      "name": "秋风·金牌",
       "type": 3,
       "api": "csp_Jpys",
       "ext": "https://www.sunnafh.com,https://m.sizhengxt.com,https://m.jiabaide.cn",
@@ -1176,7 +1176,7 @@
     },
     {
       "key": "爱看机器人",
-      "name": "清爽·爱看",
+      "name": "秋风·爱看",
       "type": 3,
       "api": "csp_Ikanbot",
       "searchable": 1,
@@ -1186,7 +1186,7 @@
     },
     {
       "key": "1905",
-      "name": "清爽·1905",
+      "name": "秋风·1905",
       "type": 3,
       "api": "csp_Web1905",
       "searchable": 1,
@@ -1196,7 +1196,7 @@
     },
     {
       "key": "番社动漫",
-      "name": "清爽·番社",
+      "name": "秋风·番社",
       "type": 3,
       "api": "csp_XBPQ",
       "ext": {
@@ -1224,7 +1224,7 @@
     },
     {
       "key": "微微动漫",
-      "name": "清爽·微微",
+      "name": "秋风·微微",
       "type": 3,
       "api": "csp_AnimeVivy",
       "searchable": 1,
@@ -1233,7 +1233,7 @@
     },
     {
       "key": "稀饭动漫",
-      "name": "清爽·稀饭",
+      "name": "秋风·稀饭",
       "type": 3,
       "api": "csp_AnimeXifan",
       "searchable": 1,
@@ -1242,7 +1242,7 @@
     },
     {
       "key": "巴士动漫",
-      "name": "清爽·巴士",
+      "name": "秋风·巴士",
       "type": 3,
       "api": "csp_AnimeBashi",
       "searchable": 1,
@@ -1251,7 +1251,7 @@
     },
     {
       "key": "吉里动漫",
-      "name": "清爽·吉里",
+      "name": "秋风·吉里",
       "type": 3,
       "api": "csp_AnimeGiri",
       "searchable": 1,
@@ -1260,7 +1260,7 @@
     },
     {
       "key": "花子动漫",
-      "name": "清爽·花子",
+      "name": "秋风·花子",
       "type": 3,
       "api": "csp_AnimeHuazi",
       "searchable": 1,
@@ -1269,7 +1269,7 @@
     },
     {
       "key": "漫国动漫",
-      "name": "清爽·漫国",
+      "name": "秋风·漫国",
       "type": 3,
       "api": "csp_AnimeGHG",
       "searchable": 1,
@@ -1278,7 +1278,7 @@
     },
     {
       "key": "美剧迷",
-      "name": "清爽·美剧迷",
+      "name": "秋风·美剧迷",
       "type": 3,
       "api": "csp_MeijuMi",
       "searchable": 1,
@@ -1288,7 +1288,7 @@
     },
     {
       "key": "迅雷吧",
-      "name": "清爽·迅雷吧",
+      "name": "秋风·迅雷吧",
       "type": 3,
       "api": "csp_Xunlei8",
       "searchable": 1,
@@ -1299,7 +1299,7 @@
     },
     {
       "key": "阿里云盘",
-      "name": "清爽·阿里",
+      "name": "秋风·阿里",
       "type": 3,
       "api": "csp_PanAli",
       "searchable": 0,
@@ -1313,7 +1313,7 @@
     },
     {
       "key": "夸克网盘",
-      "name": "清爽·夸克",
+      "name": "秋风·夸克",
       "type": 3,
       "api": "csp_PanQuark",
       "searchable": 0,
@@ -1327,7 +1327,7 @@
     },
     {
       "key": "UC网盘",
-      "name": "清爽·UC",
+      "name": "秋风·UC",
       "type": 3,
       "api": "csp_PanUC",
       "searchable": 0,
@@ -1341,7 +1341,7 @@
     },
     {
       "key": "百度网盘",
-      "name": "清爽·百度",
+      "name": "秋风·百度",
       "type": 3,
       "api": "csp_PanBaidu",
       "searchable": 0,
@@ -1355,7 +1355,7 @@
     },
     {
       "key": "迅雷云盘",
-      "name": "清爽·迅雷",
+      "name": "秋风·迅雷",
       "type": 3,
       "api": "csp_PanXunlei",
       "searchable": 0,
@@ -1369,7 +1369,7 @@
     },
     {
       "key": "光鸭云盘",
-      "name": "清爽·光鸭",
+      "name": "秋风·光鸭",
       "type": 3,
       "api": "csp_PanGuangya",
       "searchable": 0,
@@ -1383,7 +1383,7 @@
     },
     {
       "key": "天翼云盘",
-      "name": "清爽·天翼",
+      "name": "秋风·天翼",
       "type": 3,
       "api": "csp_PanTianyi",
       "searchable": 0,
@@ -1397,7 +1397,7 @@
     },
     {
       "key": "123云盘",
-      "name": "清爽·123",
+      "name": "秋风·123",
       "type": 3,
       "api": "csp_Pan123",
       "searchable": 0,
@@ -1411,7 +1411,7 @@
     },
     {
       "key": "觅盘",
-      "name": "清爽·觅盘",
+      "name": "秋风·觅盘",
       "type": 3,
       "api": "csp_MiPan",
       "searchable": 1,
@@ -1422,7 +1422,7 @@
     },
     {
       "key": "盘搜",
-      "name": "清爽·盘搜",
+      "name": "秋风·盘搜",
       "type": 3,
       "api": "csp_PanSou",
       "searchable": 1,
@@ -1433,7 +1433,7 @@
     },
     {
       "key": "酷乐",
-      "name": "清爽·酷乐",
+      "name": "秋风·酷乐",
       "type": 3,
       "api": "csp_KuLe",
       "searchable": 1,
@@ -1444,7 +1444,7 @@
     },
     {
       "key": "百酷",
-      "name": "清爽·百酷",
+      "name": "秋风·百酷",
       "type": 3,
       "api": "csp_Baiku",
       "searchable": 1,
@@ -1455,7 +1455,7 @@
     },
     {
       "key": "趣盘",
-      "name": "清爽·趣盘",
+      "name": "秋风·趣盘",
       "type": 3,
       "api": "csp_QuPanSo",
       "searchable": 1,
@@ -1466,7 +1466,7 @@
     },
     {
       "key": "鬼鬼",
-      "name": "清爽·鬼鬼",
+      "name": "秋风·鬼鬼",
       "type": 3,
       "api": "csp_GuiGui",
       "searchable": 1,
@@ -1477,7 +1477,7 @@
     },
     {
       "key": "88看球",
-      "name": "清爽·88",
+      "name": "秋风·88",
       "type": 3,
       "api": "csp_Sports88",
       "searchable": 0,
@@ -1490,7 +1490,7 @@
     },
     {
       "key": "小学课堂",
-      "name": "清爽·小学",
+      "name": "秋风·小学",
       "type": 3,
       "api": "csp_Bili",
       "searchable": 0,
@@ -1508,7 +1508,7 @@
     },
     {
       "key": "初中课堂",
-      "name": "清爽·初中",
+      "name": "秋风·初中",
       "type": 3,
       "api": "csp_Bili",
       "searchable": 0,
@@ -1526,7 +1526,7 @@
     },
     {
       "key": "WexHanXiaoQuan",
-      "name": "放牛·韩剧秒播",
+      "name": "秋风·韩剧秒播",
       "type": 3,
       "api": "csp_WexAiHanXiaoQuanGuard",
       "searchable": 1,
@@ -1536,7 +1536,7 @@
     },
     {
       "key": "WexAiGuaZi",
-      "name": "放牛·瓜子秒播",
+      "name": "秋风·瓜子秒播",
       "type": 3,
       "api": "csp_WexAiGuaZiGuard",
       "searchable": 1,
@@ -1546,7 +1546,7 @@
     },
     {
       "key": "WexAiGuLu",
-      "name": "放牛·咕噜秒播",
+      "name": "秋风·咕噜秒播",
       "type": 3,
       "api": "csp_WexAiGuLuGuard",
       "searchable": 1,
@@ -1556,7 +1556,7 @@
     },
     {
       "key": "WexAiDuBoKu",
-      "name": "放牛·独播秒播",
+      "name": "秋风·独播秒播",
       "type": 3,
       "api": "csp_WexAiDuBoKuGuard",
       "searchable": 1,
@@ -1566,7 +1566,7 @@
     },
     {
       "key": "WexAiYueYue",
-      "name": "放牛·闪电秒播",
+      "name": "秋风·闪电秒播",
       "type": 3,
       "api": "csp_WexAiYueYueGuard",
       "searchable": 1,
@@ -1576,7 +1576,7 @@
     },
     {
       "key": "WexAiWenCai",
-      "name": "放牛·文才秒播",
+      "name": "秋风·文才秒播",
       "type": 3,
       "api": "csp_WexAiWenCaiGuard",
       "searchable": 1,
@@ -1586,7 +1586,7 @@
     },
     {
       "key": "WexFengYe4K",
-      "name": "放牛·小枫秒播",
+      "name": "秋风·小枫秒播",
       "type": 3,
       "api": "csp_WexFengYe4KGuard",
       "searchable": 1,
@@ -1596,7 +1596,7 @@
     },
     {
       "key": "賤賤",
-      "name": "放牛·贱片秒播",
+      "name": "秋风·贱片秒播",
       "type": 3,
       "api": "csp_WexAiJianPianGuard",
       "searchable": 1,
@@ -1606,7 +1606,7 @@
     },
     {
       "key": "WexAiPingGuo",
-      "name": "放牛·苹果秒播",
+      "name": "秋风·苹果秒播",
       "type": 3,
       "api": "csp_WexAiPingGuoGuard",
       "searchable": 1,
@@ -1616,7 +1616,7 @@
     },
     {
       "key": "WexAiJuZhi",
-      "name": "放牛·橘汁秒播",
+      "name": "秋风·橘汁秒播",
       "type": 3,
       "api": "csp_WexAiJuZhiGuard",
       "searchable": 1,
@@ -1626,7 +1626,7 @@
     },
     {
       "key": "下饭",
-      "name": "放牛·下饭秒播",
+      "name": "秋风·下饭秒播",
       "type": 3,
       "api": "csp_WexAiJuXiaFanGuard",
       "searchable": 1,
@@ -1636,7 +1636,7 @@
     },
     {
       "key": "AppV7 | 大师兄",
-      "name": "放牛·师兄秒播",
+      "name": "秋风·师兄秒播",
       "type": 3,
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "AppV7 | 粉猪追剧",
-      "name": "放牛·粉猪秒播",
+      "name": "秋风·粉猪秒播",
       "type": 3,
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
@@ -1664,7 +1664,7 @@
     },
     {
       "key": "AppV7 | 追剧达人",
-      "name": "放牛·追剧秒播",
+      "name": "秋风·追剧秒播",
       "type": 3,
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
@@ -1678,7 +1678,7 @@
     },
     {
       "key": "AppV7 | 小柚子",
-      "name": "放牛·柚子秒播",
+      "name": "秋风·柚子秒播",
       "type": 3,
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
@@ -1692,7 +1692,7 @@
     },
     {
       "key": "AppV7 | 蒙太奇",
-      "name": "放牛·太奇秒播",
+      "name": "秋风·太奇秒播",
       "type": 3,
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
@@ -1706,7 +1706,7 @@
     },
     {
       "key": "AppV7 | 小黄人",
-      "name": "放牛·黄人秒播",
+      "name": "秋风·黄人秒播",
       "type": 3,
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
@@ -1720,7 +1720,7 @@
     },
     {
       "key": "WexAiYiYs",
-      "name": "放牛·伊影秒播",
+      "name": "秋风·伊影秒播",
       "type": 3,
       "api": "csp_WexAiYiYsGuard",
       "searchable": 1,
@@ -1730,7 +1730,7 @@
     },
     {
       "key": "WexAiReBo",
-      "name": "放牛·热播秒播",
+      "name": "秋风·热播秒播",
       "type": 3,
       "api": "csp_WexAiReBoGuard",
       "searchable": 1,
@@ -1740,7 +1740,7 @@
     },
     {
       "key": "WexAiBoBo",
-      "name": "放牛·伯伯秒播",
+      "name": "秋风·伯伯秒播",
       "type": 3,
       "api": "csp_WexAiBoBoGuard",
       "searchable": 1,
@@ -1750,7 +1750,7 @@
     },
     {
       "key": "WexAiIkanBot",
-      "name": "放牛·爱看采集",
+      "name": "秋风·爱看采集",
       "type": 3,
       "api": "csp_WexAiIkanBotGuard",
       "searchable": 1,
@@ -1760,7 +1760,7 @@
     },
     {
       "key": "LiveAiHuYa",
-      "name": "放牛·虎牙直播",
+      "name": "秋风·虎牙直播",
       "type": 3,
       "api": "csp_LiveAiHuYaGuard",
       "searchable": 1,
@@ -1769,7 +1769,7 @@
     },
     {
       "key": "LiveAiDouYu",
-      "name": "放牛·斗鱼直播",
+      "name": "秋风·斗鱼直播",
       "type": 3,
       "api": "csp_LiveAiDouYuGuard",
       "searchable": 1,
@@ -1778,7 +1778,7 @@
     },
     {
       "key": "ManJuAiHongGuo",
-      "name": "放牛·漫短小红",
+      "name": "秋风·漫短小红",
       "type": 3,
       "类型": "短剧",
       "api": "csp_ManJuAiHongGuoGuard",
@@ -1788,7 +1788,7 @@
     },
     {
       "key": "ManJuAiHuoLong",
-      "name": "放牛·漫剧小龙",
+      "name": "秋风·漫剧小龙",
       "type": 3,
       "类型": "短剧",
       "api": "csp_ManJuAiHuoLongGuard",
@@ -1798,7 +1798,7 @@
     },
     {
       "key": "ManJuAiQiMao",
-      "name": "放牛·漫剧小猫",
+      "name": "秋风·漫剧小猫",
       "type": 3,
       "类型": "短剧",
       "api": "csp_ManJuAiQiMaoGuard",
@@ -1808,7 +1808,7 @@
     },
     {
       "key": "ManJuAiXiFan",
-      "name": "放牛·漫短小喜",
+      "name": "秋风·漫短小喜",
       "type": 3,
       "类型": "短剧",
       "api": "csp_ManJuAiXiFanGuard",
@@ -1818,7 +1818,7 @@
     },
     {
       "key": "ManJuAiHeMa",
-      "name": "放牛·漫短小马",
+      "name": "秋风·漫短小马",
       "type": 3,
       "类型": "短剧",
       "api": "csp_ManJuAiHeMaGuard",
@@ -1828,7 +1828,7 @@
     },
     {
       "key": "DuanJuAiHaoKan",
-      "name": "放牛·短剧好看",
+      "name": "秋风·短剧好看",
       "type": 3,
       "类型": "短剧",
       "api": "csp_DuanJuAiHaoKanGuard",
@@ -1838,7 +1838,7 @@
     },
     {
       "key": "DuanJuAiQiMiao",
-      "name": "放牛·短剧小猫",
+      "name": "秋风·短剧小猫",
       "type": 3,
       "类型": "短剧",
       "api": "csp_DuanJuAiQiMiaoGuard",
@@ -1848,7 +1848,7 @@
     },
     {
       "key": "DuanJuAiXingYa",
-      "name": "放牛·短剧星星",
+      "name": "秋风·短剧星星",
       "type": 3,
       "类型": "短剧",
       "api": "csp_DuanJuAiXingYaGuard",
@@ -1858,7 +1858,7 @@
     },
     {
       "key": "DuanJuAiWeiGuan",
-      "name": "放牛·短剧小薇",
+      "name": "秋风·短剧小薇",
       "type": 3,
       "类型": "短剧",
       "api": "csp_DuanJuAiWeiGuanGuard",
@@ -1868,7 +1868,7 @@
     },
     {
       "key": "AnimeAiGongHeGuo",
-      "name": "放牛·共和动漫",
+      "name": "秋风·共和动漫",
       "type": 3,
       "api": "csp_AnimeAiGongHeGuoGuard",
       "searchable": 1,
@@ -1877,7 +1877,7 @@
     },
     {
       "key": "AnimeVivyTV",
-      "name": "放牛·微微动漫",
+      "name": "秋风·微微动漫",
       "type": 3,
       "api": "csp_AnimeVivyTVGuard",
       "searchable": 1,
@@ -1886,7 +1886,7 @@
     },
     {
       "key": "AnimeXiFan",
-      "name": "放牛·稀饭动漫",
+      "name": "秋风·稀饭动漫",
       "type": 3,
       "api": "csp_AnimeXiFanGuard",
       "searchable": 1,
@@ -1895,7 +1895,7 @@
     },
     {
       "key": "AnimeCiYuanCheng",
-      "name": "放牛·次元动漫",
+      "name": "秋风·次元动漫",
       "type": 3,
       "api": "csp_AnimeCiYuanChengGuard",
       "searchable": 1,
@@ -1904,7 +1904,7 @@
     },
     {
       "key": "AnimeAiMoDu",
-      "name": "放牛·魔都动漫",
+      "name": "秋风·魔都动漫",
       "type": 3,
       "api": "csp_AnimeAiMoDuGuard",
       "searchable": 1,
@@ -1913,7 +1913,7 @@
     },
     {
       "key": "FakeAi115Share",
-      "name": "放牛·115分享",
+      "name": "秋风·115分享",
       "type": 3,
       "api": "csp_FakeAi115ShareGuard",
       "searchable": 1,
@@ -1926,7 +1926,7 @@
     },
     {
       "key": "AList",
-      "name": "放牛·AlistDIY",
+      "name": "秋风·AlistDIY",
       "type": 3,
       "api": "csp_AListGuard",
       "searchable": 1,
@@ -1935,7 +1935,7 @@
     },
     {
       "key": "webdav",
-      "name": "放牛·WebDavDIY",
+      "name": "秋风·WebDavDIY",
       "type": 3,
       "api": "csp_WebDAVGuard",
       "searchable": 1,
@@ -1944,7 +1944,7 @@
     },
     {
       "key": "DiyVod",
-      "name": "放牛·VodDIY",
+      "name": "秋风·VodDIY",
       "type": 3,
       "api": "csp_DiyVodGuard",
       "searchable": 1,
@@ -1956,7 +1956,7 @@
     },
     {
       "key": "biliys",
-      "name": "放牛·哔哩影视",
+      "name": "秋风·哔哩影视",
       "type": 3,
       "api": "csp_BiliYsGuard",
       "searchable": 1,
@@ -1966,7 +1966,7 @@
     },
     {
       "key": "bilibili",
-      "name": "放牛·哔哩合集",
+      "name": "秋风·哔哩合集",
       "type": 3,
       "api": "csp_BiliGuard",
       "searchable": 1,
@@ -1984,7 +1984,7 @@
     },
     {
       "key": "SoAiHaiYin",
-      "name": "放牛·盘搜综合",
+      "name": "秋风·盘搜综合",
       "type": 3,
       "api": "csp_SoAiHaiYinGuard",
       "searchable": 1,
@@ -1993,7 +1993,7 @@
     },
     {
       "key": "SoAiPanSoo",
-      "name": "放牛·九七综合",
+      "name": "秋风·九七综合",
       "type": 3,
       "api": "csp_SoAiPanSooGuard",
       "searchable": 1,
@@ -2002,7 +2002,7 @@
     },
     {
       "key": "SoAiAiPanSo",
-      "name": "放牛·爱盘综合",
+      "name": "秋风·爱盘综合",
       "type": 3,
       "api": "csp_SoAiAiPanSoGuard",
       "searchable": 1,
@@ -2011,7 +2011,7 @@
     },
     {
       "key": "SoKaKa",
-      "name": "放牛·卡卡综合",
+      "name": "秋风·卡卡综合",
       "type": 3,
       "api": "csp_SoKaKaGuard",
       "searchable": 1,
@@ -2020,7 +2020,7 @@
     },
     {
       "key": "SoAiQuanPanGuard",
-      "name": "放牛·全盘综合",
+      "name": "秋风·全盘综合",
       "type": 3,
       "api": "csp_SoAiQuanPanGuard",
       "searchable": 1,
