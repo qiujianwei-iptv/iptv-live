@@ -51,7 +51,7 @@ FIXED_SITES = [
 ]
 FIXED_KEYS = {s["key"] for s in FIXED_SITES}
 
-# 配置容器（ads/flags/parses 等）优先从仓库 own_sites.json 借用，借不到就用最小骶架
+# 配置容器（ads/flags/parses 等）优先从仓库 own_sites.json 借用，借不到就用最小骨架
 CONTAINER_SRC = "own_sites.json"
 CONTAINER_KEEP = ("wallpaper", "logo", "danmaku", "lives", "parses", "rules",
                   "hosts", "doh", "flags", "ads")
@@ -71,6 +71,7 @@ CATEGORY_BLOCK = [
     re.compile(r"体育|NBA|足球|篮球|赛事"),
     re.compile(r"音乐|歌曲|KTV|演唱会"),
     re.compile(r"戏曲|京剧|越剧|豫剧|黄梅|评剧"),
+    re.compile(r"舞曲|跳舞|荐片|急救|少儿|呦呦|蜻蜓|养生|高中"),
 ]
 
 FRAMEWORK_BLOCK = [
@@ -100,7 +101,7 @@ def config_container():
                 if k in xs:
                     cfg[k] = xs[k]
         except Exception as e:  # noqa: BLE001
-            print(f"⚠️ {CONTAINER_SRC} 读取失败，用最小骶架：{e}")
+            print(f"⚠️ {CONTAINER_SRC} 读取失败，用最小骨架：{e}")
     return cfg
 
 
