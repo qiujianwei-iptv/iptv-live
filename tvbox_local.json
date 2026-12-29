@@ -339,6 +339,325 @@
       "jar": "clan://localhost/tvbox/qf.jar"
     },
     {
+      "key": "玩偶",
+      "name": "清爽·玩偶4K",
+      "type": 3,
+      "api": "csp_Wogg",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": [
+          "https://www.wogg.live",
+          "https://woggpan.888484.xyz",
+          "https://wogg.xxooo.cf",
+          "https://woggpan.xxooo.cf"
+        ]
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "快映",
+      "name": "清爽·快映4K",
+      "type": 3,
+      "api": "csp_PanWebShare",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": [
+          "http://xsayang.fun",
+          "http://38.76.197.172:12521"
+        ]
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "木偶",
+      "name": "清爽·木偶4K",
+      "type": 3,
+      "api": "csp_PanWebShare",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": [
+          "https://123.666291.xyz",
+          "https://666.666291.xyz",
+          "https://www.muou.site",
+          "https://www.muou.asia"
+        ]
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "闪电",
+      "name": "清爽·闪电4K",
+      "type": 3,
+      "api": "csp_PanWebShare",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": [
+          "http://sd.sduc.live",
+          "http://go.sduc.store"
+        ]
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "虎斑",
+      "name": "清爽·虎斑4K",
+      "type": 3,
+      "api": "csp_PanWebShare",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": [
+          "http://xhban.xyz",
+          "http://38.76.197.172:16969"
+        ]
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "花卷",
+      "name": "清爽·花卷4K",
+      "type": 3,
+      "api": "csp_PanWebShareHJ",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": [
+          "https://www.hjzhencai.top",
+          "https://www.huanjuanwp.shop"
+        ]
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "种子",
+      "name": "清爽·种子4K",
+      "type": 3,
+      "api": "csp_SeedHub",
+      "searchable": 1,
+      "quickSearch": 0,
+      "ext": {
+        "site": [
+          "https://seedog.cc",
+          "https://seeduck.cc",
+          "https://hubdog.cc"
+        ]
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "七味",
+      "name": "清爽·七味4K",
+      "type": 3,
+      "api": "csp_Qiwei",
+      "searchable": 1,
+      "quickSearch": 0,
+      "ext": {
+        "site": [
+          "https://www.75avi.com",
+          "https://www.75mkv.com",
+          "https://www.75dvd.com",
+          "https://www.75film.com",
+          "https://www.75dyw.com"
+        ]
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "立播",
+      "name": "清爽·立播4K",
+      "type": 3,
+      "api": "csp_Libvio",
+      "searchable": 1,
+      "quickSearch": 1,
+      "ext": {
+        "site": [
+          "https://libvio.host",
+          "https://www.libvio.to",
+          "https://libviobd.com"
+        ]
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "指南",
+      "name": "清爽·指南4K",
+      "type": 3,
+      "api": "csp_4KZhinan",
+      "searchable": 1,
+      "quickSearch": 1,
+      "ext": {
+        "site": [
+          "https://4kzn.com"
+        ]
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "茉莉",
+      "name": "清爽·茉莉4K",
+      "type": 3,
+      "api": "csp_HDmoli",
+      "searchable": 1,
+      "quickSearch": 1,
+      "ext": {
+        "site": [
+          "https://www.hdmoli.com",
+          "https://www.hdmoli.pro"
+        ]
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "泡沫",
+      "name": "清爽·泡沫4K",
+      "type": 3,
+      "api": "csp_Pomo",
+      "searchable": 1,
+      "quickSearch": 1,
+      "ext": {
+        "site": [
+          "https://pomo.mom",
+          "https://pomo4k.mom",
+          "https://www.omo1.cc",
+          "https://www.omo2.cc",
+          "https://www.omo3.cc"
+        ]
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "六维",
+      "name": "清爽·六维4K",
+      "type": 3,
+      "api": "csp_New6v",
+      "searchable": 1,
+      "quickSearch": 1,
+      "ext": {
+        "site": [
+          "https://www.xb6v.com",
+          "https://www.hao6v.org"
+        ]
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "港湾",
+      "name": "清爽·港湾4K",
+      "type": 3,
+      "api": "csp_DianYingG",
+      "searchable": 1,
+      "quickSearch": 1,
+      "ext": {
+        "site": [
+          "https://www.dyg123.net",
+          "https://www.dyg123.cc"
+        ]
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "搬运",
+      "name": "清爽·搬运4K",
+      "type": 3,
+      "api": "csp_BanYunDao",
+      "searchable": 1,
+      "quickSearch": 1,
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "爱盼",
+      "name": "清爽·爱盼4K",
+      "type": 3,
+      "api": "csp_AiPan",
+      "searchable": 1,
+      "quickSearch": 1,
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "移动",
+      "name": "清爽·移动4K",
+      "type": 3,
+      "api": "csp_Yidong4K",
+      "searchable": 1,
+      "quickSearch": 1,
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "即刻",
+      "name": "清爽·即刻4K",
+      "type": 3,
+      "api": "csp_Jike",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0,
+      "style": {
+        "type": "list"
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "双星",
+      "name": "清爽·双星4K",
+      "type": 3,
+      "api": "csp_ShuangXing",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0,
+      "style": {
+        "type": "list"
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
+      "key": "卡卡",
+      "name": "清爽·卡卡4K",
+      "type": 3,
+      "api": "csp_KKPan",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0,
+      "style": {
+        "type": "list"
+      },
+      "timeout": 60,
+      "jar": "clan://localhost/tvbox/xiaosa.jar"
+    },
+    {
       "key": "AiQwMkv",
       "name": "放牛·七味4K",
       "type": 3,
@@ -803,325 +1122,6 @@
       "name": "清爽·三六零",
       "type": 3,
       "api": "csp_SP360",
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "玩偶",
-      "name": "清爽·玩偶",
-      "type": 3,
-      "api": "csp_Wogg",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
-      "ext": {
-        "site": [
-          "https://www.wogg.live",
-          "https://woggpan.888484.xyz",
-          "https://wogg.xxooo.cf",
-          "https://woggpan.xxooo.cf"
-        ]
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "快映",
-      "name": "清爽·快映",
-      "type": 3,
-      "api": "csp_PanWebShare",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
-      "ext": {
-        "site": [
-          "http://xsayang.fun",
-          "http://38.76.197.172:12521"
-        ]
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "木偶",
-      "name": "清爽·木偶",
-      "type": 3,
-      "api": "csp_PanWebShare",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
-      "ext": {
-        "site": [
-          "https://123.666291.xyz",
-          "https://666.666291.xyz",
-          "https://www.muou.site",
-          "https://www.muou.asia"
-        ]
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "闪电",
-      "name": "清爽·闪电",
-      "type": 3,
-      "api": "csp_PanWebShare",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
-      "ext": {
-        "site": [
-          "http://sd.sduc.live",
-          "http://go.sduc.store"
-        ]
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "虎斑",
-      "name": "清爽·虎斑",
-      "type": 3,
-      "api": "csp_PanWebShare",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
-      "ext": {
-        "site": [
-          "http://xhban.xyz",
-          "http://38.76.197.172:16969"
-        ]
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "花卷",
-      "name": "清爽·花卷",
-      "type": 3,
-      "api": "csp_PanWebShareHJ",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
-      "ext": {
-        "site": [
-          "https://www.hjzhencai.top",
-          "https://www.huanjuanwp.shop"
-        ]
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "种子",
-      "name": "清爽·种子",
-      "type": 3,
-      "api": "csp_SeedHub",
-      "searchable": 1,
-      "quickSearch": 0,
-      "ext": {
-        "site": [
-          "https://seedog.cc",
-          "https://seeduck.cc",
-          "https://hubdog.cc"
-        ]
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "七味",
-      "name": "清爽·七味",
-      "type": 3,
-      "api": "csp_Qiwei",
-      "searchable": 1,
-      "quickSearch": 0,
-      "ext": {
-        "site": [
-          "https://www.75avi.com",
-          "https://www.75mkv.com",
-          "https://www.75dvd.com",
-          "https://www.75film.com",
-          "https://www.75dyw.com"
-        ]
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "立播",
-      "name": "清爽·立播",
-      "type": 3,
-      "api": "csp_Libvio",
-      "searchable": 1,
-      "quickSearch": 1,
-      "ext": {
-        "site": [
-          "https://libvio.host",
-          "https://www.libvio.to",
-          "https://libviobd.com"
-        ]
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "指南",
-      "name": "清爽·指南",
-      "type": 3,
-      "api": "csp_4KZhinan",
-      "searchable": 1,
-      "quickSearch": 1,
-      "ext": {
-        "site": [
-          "https://4kzn.com"
-        ]
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "茉莉",
-      "name": "清爽·茉莉",
-      "type": 3,
-      "api": "csp_HDmoli",
-      "searchable": 1,
-      "quickSearch": 1,
-      "ext": {
-        "site": [
-          "https://www.hdmoli.com",
-          "https://www.hdmoli.pro"
-        ]
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "泡沫",
-      "name": "清爽·泡沫",
-      "type": 3,
-      "api": "csp_Pomo",
-      "searchable": 1,
-      "quickSearch": 1,
-      "ext": {
-        "site": [
-          "https://pomo.mom",
-          "https://pomo4k.mom",
-          "https://www.omo1.cc",
-          "https://www.omo2.cc",
-          "https://www.omo3.cc"
-        ]
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "六维",
-      "name": "清爽·六维",
-      "type": 3,
-      "api": "csp_New6v",
-      "searchable": 1,
-      "quickSearch": 1,
-      "ext": {
-        "site": [
-          "https://www.xb6v.com",
-          "https://www.hao6v.org"
-        ]
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "港湾",
-      "name": "清爽·港湾",
-      "type": 3,
-      "api": "csp_DianYingG",
-      "searchable": 1,
-      "quickSearch": 1,
-      "ext": {
-        "site": [
-          "https://www.dyg123.net",
-          "https://www.dyg123.cc"
-        ]
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "搬运",
-      "name": "清爽·搬运",
-      "type": 3,
-      "api": "csp_BanYunDao",
-      "searchable": 1,
-      "quickSearch": 1,
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "爱盼",
-      "name": "清爽·爱盼",
-      "type": 3,
-      "api": "csp_AiPan",
-      "searchable": 1,
-      "quickSearch": 1,
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "移动",
-      "name": "清爽·移动",
-      "type": 3,
-      "api": "csp_Yidong4K",
-      "searchable": 1,
-      "quickSearch": 1,
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "即刻",
-      "name": "清爽·即刻",
-      "type": 3,
-      "api": "csp_Jike",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 0,
-      "style": {
-        "type": "list"
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "双星",
-      "name": "清爽·双星",
-      "type": 3,
-      "api": "csp_ShuangXing",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 0,
-      "style": {
-        "type": "list"
-      },
-      "timeout": 60,
-      "jar": "clan://localhost/tvbox/xiaosa.jar"
-    },
-    {
-      "key": "卡卡",
-      "name": "清爽·卡卡",
-      "type": 3,
-      "api": "csp_KKPan",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 0,
-      "style": {
-        "type": "list"
-      },
-      "timeout": 60,
       "jar": "clan://localhost/tvbox/xiaosa.jar"
     },
     {
