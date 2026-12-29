@@ -246,7 +246,7 @@ def main():
         name = str(s.get("name") or "")
         if "线路包更新" in name:
             s = dict(s)
-            s["name"] = "🔄 线路包更新（勿点）"
+            s["name"] = "🔄 线路包更新"
             update = s
             continue
         if name in FIXED_NAMES:
