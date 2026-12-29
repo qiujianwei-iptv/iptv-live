@@ -1,5 +1,8 @@
 name: 秋风影视本地包（云端每日）
 
+# 每天 06:00（北京）= 22:00 UTC 生成并提交 tvbox_local.json
+# 秋风影视「🔄 线路包更新」硬编码拉的就是这份文件，电视上点它就能拿到最新站点表
+# 手动重跑：改一下 trigger-qf-local.txt 提交，或在 Actions 页面点 Run workflow
 on:
   schedule:
     - cron: "0 22 * * *"
@@ -29,74 +32,48 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: 引导与诊断
-        continue-on-error: true
-        env:
-          BASE_URL: https://aka.doubaocdn.com/s/yUxkPtFKKf
-          PY_URL: https://aka.doubaocdn.com/s/LlIdzQvLs8
-        run: |
-          exec > diag.txt 2>&1
-          echo "python: $(python -V 2>&1)"
-          echo "pwd: $(pwd)"
-          echo "--- 基线 ---"
-          if [ ! -s qf_base.json ]; then
-            echo "base curl code: $(curl -sSL -o qf_base.json -w '%{http_code}' "$BASE_URL")"
-          else
-            echo "base 已在仓库中"
-          fi
-          echo "--- 脚本 ---"
-          if [ ! -s merge_qf_local.py ]; then
-            echo "py curl code: $(curl -sSL -o merge_qf_local.py -w '%{http_code}' "$PY_URL")"
-          else
-            echo "script 已在仓库中"
-          fi
-          echo "--- 文件 ---"
-          ls -l qf_base.json merge_qf_local.py
-          head -c 200 qf_base.json
-          echo
-          python -c "import json;d=json.load(open('qf_base.json',encoding='utf-8'));print('基线站点数',len(d['sites']))"
-
       - name: 生成配置
-        continue-on-error: true
         env:
           QF_JAR_MODE: local
         run: |
-          echo "=== 生成 ===" > build.log 2>&1
-          python merge_qf_local.py >> build.log 2>&1
-          echo "exit=$?" >> build.log
-          tail -40 build.log
+          set -o pipefail
+          python merge_qf_local.py | tee run.log
 
       - name: 校验
-        continue-on-error: true
         run: |
-          echo "=== 校验 ===" >> build.log 2>&1
-          python - >> build.log 2>&1 <<'PY'
-          import json, os, sys
-          if not os.path.exists("tvbox_local.json"):
-              print("没有产出 tvbox_local.json"); sys.exit(1)
+          python - <<'PY'
+          import json
           d = json.load(open("tvbox_local.json", encoding="utf-8"))
           s = d["sites"]
-          print("站点数", len(s), "spider", d["spider"])
-          keys = [x["key"] for x in s]
-          print("重复key", len(keys) - len(set(keys)))
           names = [x["name"] for x in s]
+          keys = [x["key"] for x in s]
+          print("站点数", len(s), "spider", d["spider"])
+          assert len(s) >= 150, "站点数异常"
+          assert len(keys) == len(set(keys)), "重复 key"
+          assert d["spider"] == "clan://localhost/tvbox/qf.jar", "spider 异常"
+          assert all(x.get("jar") for x in s), "有站点缺 jar"
+          assert names[0] == "秋风线路", "首站必须是秋风线路"
+          assert any("线路包更新" in n for n in names[:6]), "线路包更新需在前 6 位"
           k4 = [i for i, n in enumerate(names) if "4K" in n]
-          print("4K", len(k4), "首", k4[0] if k4 else None, "末", k4[-1] if k4 else None)
+          assert k4 and k4[0] > 3, "4K 没接在线路包更新后"
+          assert k4 == list(range(k4[0], k4[-1] + 1)), "4K 未连续成块"
+          banned = ("听书", "儿歌", "体育", "音乐", "戏曲")
+          hit = [n for n in names if any(b in n for b in banned)]
+          assert not hit, f"非影视站没屏干净: {hit[:5]}"
+          print(f"校验通过: {len(s)} 站，4K {len(k4)} 个")
           PY
-          tail -20 build.log
 
       - name: 提交
-        if: always()
-        continue-on-error: true
         run: |
           git config user.name "qf-local-bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in tvbox_local.json qf_base.json merge_qf_local.py jar_watch.json diag.txt build.log; do
-            [ -f "$f" ] && git add "$f"
-          done
+          git add tvbox_local.json
+          [ -f jar_watch.json ] && git add jar_watch.json || true
+          [ -f run.log ] && git add run.log || true
           if [ -z "$(git status --porcelain)" ]; then
-            echo "无变化"
+            echo "本次无变化，跳过提交"
             exit 0
           fi
-          git commit -m "云端本地包运行记录 $(date -u '+%Y-%m-%d %H:%M UTC')"
+          N=$(python -c "import json;print(len(json.load(open('tvbox_local.json',encoding='utf-8'))['sites']))")
+          git commit -m "云端本地包：${N} 站 $(date -u '+%Y-%m-%d %H:%M UTC')"
           git push
