@@ -37,7 +37,7 @@ jobs:
           QF_JAR_MODE: local
         run: |
           set -o pipefail
-          python merge_qf_local.py | tee run.log
+          python merge_qf_local.py
 
       - name: 校验
         run: |
@@ -69,7 +69,6 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add tvbox_local.json
           [ -f jar_watch.json ] && git add jar_watch.json || true
-          [ -f run.log ] && git add run.log || true
           if [ -z "$(git status --porcelain)" ]; then
             echo "本次无变化，跳过提交"
             exit 0
