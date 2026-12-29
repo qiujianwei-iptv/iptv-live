@@ -1,25 +1,24 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-秋风影视 · 云端本地包生成器（GitHub Actions 版）
+秋风影视 · 云端本地包生成器（纯上游版）
 
-基线优先级：qf_base.json → qf_base.b64 → own_sites.json（仓库自有线路库）
-+ 潇洒   https://9877.kstore.space/sun.json        （AES Hex 密文，用 jm.lli.vin 还原）
-+ 王二小 http://tvbox.xn--4kq62z5rby2qupq9ub.top     （必须带 okhttp UA，响应头是图片）
-→ 改名、分 jar、精确屏蔽、排序 → 写 tvbox_local.json
+不再带「自有线路库」基线：每天直接抓
+  潇洒   https://9877.kstore.space/sun.json        （AES Hex 密文，用 jm.lli.vin 还原）
+  王二小 http://tvbox.xn--4kq62z5rby2qupq9ub.top     （必须带 okhttp UA，响应头是图片）
+只保留 4 个自己的框架站（秋风线路 / 配置 • 中心 / 本地 • 视频 / 🔄 线路包更新），
+再改名、分 jar、精确屏蔽、排序 → 写 tvbox_local.json
 
 tvbox_local.json 正是秋风影视「🔄 线路包更新」硬编码去拉的地址
 （raw.githubusercontent.com/qiujianwei-iptv/iptv-live/main/tvbox_local.json），
-所以云端一提交，电视上点线路包更新（或下次启动）就能拿到最新站点表。
+云端一提交，电视上点线路包更新就能拿到当天最新的潇洒 + 放牛站点表。
 
 jar 模式（环境变量 QF_JAR_MODE，默认 local）：
   local  —— 站点 jar 写 clan://localhost/tvbox/xxx.jar，电视 /storage/emulated/0/tvbox/ 里
-            要有 qf.jar、xiaosa.jar、wangerxiao.jar 三个文件（与已验证的本地包一致）
+            要有 qf.jar、xiaosa.jar、wangerxiao.jar（与已验证的本地包一致）
   remote —— 站点 jar 写上游原始地址;md5;，由 APP 自己下载缓存，免拷 jar，能自动跟随上游换包
 """
 
-import base64
-import gzip
 import json
 import os
 import re
@@ -28,8 +27,6 @@ import urllib.request
 
 UA_OKHTTP = "okhttp/3.12.13"
 TIMEOUT = 45
-BASE_B64 = "qf_base.b64"
-BASE_JSON = "qf_base.json"
 OUT_FILE = "tvbox_local.json"
 JAR_WATCH = "jar_watch.json"
 
@@ -43,12 +40,26 @@ JAR_QF = "clan://localhost/tvbox/qf.jar"
 JAR_XIAOSA_LOCAL = "clan://localhost/tvbox/xiaosa.jar"
 JAR_WANGER_LOCAL = "clan://localhost/tvbox/wangerxiao.jar"
 
-FIXED_NAMES = ("秋风线路", "配置 • 中心", "本地 • 视频")
+# 自己壳里必须留的 4 个框架站（均由 qf.jar 提供）
+FIXED_SITES = [
+    {"key": "豆瓣", "name": "秋风线路", "type": 3, "api": "csp_Douban", "searchable": 0},
+    {"key": "配置中心", "name": "配置 • 中心", "type": 3, "api": "csp_Config",
+     "searchable": 0, "changeable": 0, "indexs": 0, "style": {"type": "rect", "ratio": 1.618}},
+    {"key": "本地", "name": "本地 • 视频", "type": 3, "api": "csp_LocalFile"},
+    {"key": "QfUpdate", "name": "🔄 线路包更新", "type": 3, "api": "csp_QfUpdate",
+     "searchable": 0, "changeable": 0, "indexs": 0, "style": {"type": "list"}, "_self": True},
+]
+FIXED_KEYS = {s["key"] for s in FIXED_SITES}
 
-# 上游新增站里要丢掉的自有/框架 key（只比对 '|' 前那段）
+# 配置容器（ads/flags/parses 等）优先从仓库 own_sites.json 借用，借不到就用最小骶架
+CONTAINER_SRC = "own_sites.json"
+CONTAINER_KEEP = ("wallpaper", "logo", "danmaku", "lives", "parses", "rules",
+                  "hosts", "doh", "flags", "ads")
+
+# 上游里要丢掉的自有/框架 key（只比对 '|' 前那段）
 FRAMEWORK_KEYS = {
     "豆瓣", "Douban", "Doubanaaaa", "Wexconfig", "配置中心",
-    "本地", "MyPan", "push_agent", "推送",
+    "本地", "MyPan", "push_agent", "推送", "QfUpdate",
 }
 
 BLOCK_RE = re.compile(r"观影|观映|盘库|蜗牛")
@@ -79,36 +90,18 @@ def http_get(url, ua=UA_OKHTTP):
         return r.read()
 
 
-OWN_SITES = "own_sites.json"
-
-
-def base_from_own_sites():
-    """仓库里的自有线路库（唯一真相，106 站）当基线：站点全部用 qf.jar（聚合 jar）"""
-    o = json.load(open(OWN_SITES, encoding="utf-8"))
-    xs = o.get("xs") or {}
-    sites = []
-    for s in xs.get("sites") or []:
-        n = {k: v for k, v in s.items() if k not in ("jar", "jarnote", "_origin", "_since")}
-        n.setdefault("type", 3)
-        n["jar"] = JAR_QF
-        sites.append(n)
-    cfg = {k: v for k, v in xs.items() if k != "sites"}
-    cfg["sites"] = sites
-    cfg["spider"] = JAR_QF
+def config_container():
+    cfg = {}
+    if os.path.exists(CONTAINER_SRC):
+        try:
+            o = json.load(open(CONTAINER_SRC, encoding="utf-8"))
+            xs = o.get("xs") or {}
+            for k in CONTAINER_KEEP:
+                if k in xs:
+                    cfg[k] = xs[k]
+        except Exception as e:  # noqa: BLE001
+            print(f"⚠️ {CONTAINER_SRC} 读取失败，用最小骶架：{e}")
     return cfg
-
-
-def load_base():
-    if os.path.exists(BASE_JSON):
-        return json.load(open(BASE_JSON, encoding="utf-8"))
-    if os.path.exists(BASE_B64):
-        raw = open(BASE_B64, encoding="utf-8").read().strip()
-        return json.loads(gzip.decompress(base64.b64decode(raw)).decode("utf-8"))
-    if os.path.exists(OWN_SITES):
-        cfg = base_from_own_sites()
-        print(f"基线改用仓库自有线路库 {OWN_SITES}：{len(cfg['sites'])} 站")
-        return cfg
-    raise SystemExit(f"❌ 找不到基线：{BASE_JSON} / {BASE_B64} / {OWN_SITES} 都没有")
 
 
 def fetch_xiaosa():
@@ -177,6 +170,8 @@ def merge_upstream(sites, seen, rename, jar, tag, log):
         head = key.split("|")[0].strip()
         if head in FRAMEWORK_KEYS or norm_key(key) in {k.lower() for k in FRAMEWORK_KEYS}:
             continue
+        if key in FIXED_KEYS:
+            continue
         why = blocked_reason(s)
         if why:
             blocked.append(f"{tag}{s.get('name')}（{why}）")
@@ -186,6 +181,9 @@ def merge_upstream(sites, seen, rename, jar, tag, log):
             continue
         seen.add(nk)
         o = dict(s)
+        o.pop("jarnote", None)
+        o.pop("_origin", None)
+        o.pop("_since", None)
         o.pop("jar", None)
         o["name"] = rename(str(s.get("name") or ""))
         o["jar"] = jar
@@ -196,11 +194,9 @@ def merge_upstream(sites, seen, rename, jar, tag, log):
 
 def main():
     log = []
-    base = load_base()
-    base_sites = base.get("sites") or []
-    log.append(f"基线 {len(base_sites)} 站，jar 模式={JAR_MODE}")
+    cfg = config_container()
 
-    seen = {norm_key(s.get("key")) for s in base_sites}
+    seen = {norm_key(k) for k in FIXED_KEYS}
 
     xiaosa = wanger = None
     try:
@@ -214,6 +210,9 @@ def main():
     except Exception as e:  # noqa: BLE001
         log.append(f"⚠️ 王二小抓取失败，本次跳过：{e}")
 
+    if not xiaosa and not wanger:
+        raise SystemExit("❌ 潇洒和王二小都没抓到，本次不做提交（保留上一版）")
+
     new_x = merge_upstream(
         (xiaosa or {}).get("sites") or [], seen, rename_xiaosa,
         jar_spec(xiaosa, JAR_XIAOSA_LOCAL), "清爽·", log,
@@ -225,8 +224,8 @@ def main():
 
     # 上游 jar 有无变动（换包时提醒重拷本地 jar）
     watch = {}
-    for name, cfg in (("xiaosa", xiaosa), ("wangerxiao", wanger)):
-        spec = str((cfg or {}).get("spider") or "")
+    for name, c in (("xiaosa", xiaosa), ("wangerxiao", wanger)):
+        spec = str((c or {}).get("spider") or "")
         if ";md5;" in spec:
             watch[name] = spec.split(";md5;")[-1].strip()
     old = {}
@@ -241,50 +240,33 @@ def main():
     if watch:
         json.dump(watch, open(JAR_WATCH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
-    fixed, update, rest, blocked_base = [], None, [], []
-    for s in base_sites:
-        name = str(s.get("name") or "")
-        if "线路包更新" in name:
-            s = dict(s)
-            s["name"] = "🔄 线路包更新"
-            update = s
-            continue
-        if name in FIXED_NAMES:
-            fixed.append(s)
-            continue
-        why = blocked_reason(s)
-        if why:
-            blocked_base.append(f"基线 {name}（{why}）")
-            continue
-        rest.append(s)
-    if blocked_base:
-        log.append(f"基线屏蔽 {len(blocked_base)} 站")
-
-    allsites = rest + new_x + new_w
+    fixed = [dict(s, jar=JAR_QF) for s in FIXED_SITES]
+    allsites = new_x + new_w
     four_k = [s for s in allsites if "4K" in str(s.get("name") or "")]
     others = [s for s in allsites if "4K" not in str(s.get("name") or "")]
 
-    ordered = list(fixed)
-    if update:
-        ordered.append(update)
-    ordered += four_k + others
+    # 顺序：秋风线路 / 配置中心 / 本地视频 → 线路包更新 → 全部 4K 连续块 → 其余
+    head = fixed[:3]
+    upd = fixed[3]
+    ordered = head + [upd] + four_k + others
 
     keys = [str(s.get("key")) for s in ordered]
     if len(keys) != len(set(keys)):
         raise SystemExit("❌ 存在重复 key，拒绝提交")
 
-    out = {k: v for k, v in base.items() if k != "sites"}
+    out = dict(cfg)
     out["spider"] = JAR_QF
     out["sites"] = ordered
 
     with open(OUT_FILE, "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
 
-    log.append(f"产出 {OUT_FILE}：{len(ordered)} 站（4K {len(four_k)} 个）")
+    log.append(f"产出 {OUT_FILE}：{len(ordered)} 站"
+               f"（清爽 {len(new_x)} / 放牛 {len(new_w)} / 4K {len(four_k)}）")
     print("\n".join(log))
 
-    if len(ordered) < 150:
-        raise SystemExit(f"❌ 站点数 {len(ordered)} 少于 150，疑似上游异常，拒绝提交")
+    if len(ordered) < 120:
+        raise SystemExit(f"❌ 站点数 {len(ordered)} 少于 120，疑似上游异常，拒绝提交")
 
 
 if __name__ == "__main__":
