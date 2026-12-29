@@ -1,12 +1,12 @@
 name: 秋风影视本地包（云端每日兜底）
-# 每天 06:00（北京）= 22:00 UTC 生成并提交 tvbox_local.json
-# 秋风影视「🔄 线路包更新」硬编码拉的就是这份文件，电视上点它就能拿到最新站点表
-# 命名统一：生成前把脚本里的「清爽·/放牛·」前缀强制改成「秋风·」，与电脑端产出的包完全一致
-# 电脑端做完包直接覆盖 tvbox_local.json 即可；云端这份只作兜底与分发（断电/没开机也不会断更）
+# 每天 05:00（北京）= 21:00 UTC 先兜底生成一份，避免与电脑端 06:00 推送撞车
+# 电脑端 06:00 跑完直接覆盖 tvbox_local.json，当天最终以电脑端产出为准；电脑没开机也不会断更
+# 秋风影视「🔄 线路包更新」硬编码拉的就是这份文件
+# 命名统一：「清爽·/放牛·」一律改成「秋风·」，与电脑端产出一致
 # 手动重跑：改一下 trigger-qf-local.txt 提交，或在 Actions 页面点 Run workflow
 on:
   schedule:
-    - cron: "0 22 * * *"
+    - cron: "0 21 * * *"
   workflow_dispatch:
   push:
     paths:
@@ -50,17 +50,14 @@ jobs:
           assert len(keys) == len(set(keys)), "重复 key"
           assert d["spider"] == "clan://localhost/tvbox/qf.jar", "spider 异常"
           assert all(x.get("jar") for x in s), "有站点缺 jar"
-          # 前 6 位铁律：5 个框架站 → 线路包更新
           head = ["秋风线路", "配置 • 中心", "我的 • 网盘", "网盘 • 配置", "本地 • 视频"]
           assert names[:5] == head, f"前 5 站不符: {names[:5]}"
           assert "线路包更新" in names[5], f"第 6 站应为线路包更新: {names[5]}"
           assert all(k in keys for k in ("MyPan", "Wexconfig")), "缺 我的 • 网盘 / 网盘 • 配置"
-          # 4K 铁律：紧跟线路包更新，连续成块
           k4 = [i for i, n in enumerate(names) if re.search("4k", n, re.I)]
           assert k4, "没有任何 4K 站"
           assert k4[0] == 6, f"4K 未紧接线路包更新，首条在 index {k4[0]}"
           assert k4 == list(range(k4[0], k4[-1] + 1)), "4K 未连续成块"
-          # spider 统一：只允许 qf.jar 与两个上游 jar
           allowed = {"clan://localhost/tvbox/qf.jar", "clan://localhost/tvbox/xiaosa.jar",
                      "clan://localhost/tvbox/wangerxiao.jar"}
           bad_jar = [f"{x['name']}={x['jar']}" for x in s if x["jar"] not in allowed]
