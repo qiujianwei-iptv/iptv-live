@@ -1,4 +1,5 @@
 name: 秋风影视本地包（云端每日兜底）
+# 潇洒单上游版：王二小放牛娃上游已停用，云端与电脑端产出口径一致（约 87 站）
 # 每天 05:00（北京）= 21:00 UTC 先兜底生成一份，避免与电脑端 06:00 推送撞车
 # 电脑端 06:00 跑完直接覆盖 tvbox_local.json，当天最终以电脑端产出为准；电脑没开机也不会断更
 # 秋风影视「🔄 线路包更新」硬编码拉的就是这份文件
@@ -31,6 +32,22 @@ jobs:
         run: |
           sed -i 's/"清爽·"/"秋风·"/g; s/"放牛·"/"秋风·"/g' merge_qf_local.py
           echo "秋风· 出现 $(grep -c '秋风·' merge_qf_local.py) 处"
+      - name: 停用王二小上游（潇洒单上游）
+        run: |
+          python - <<'PY'
+          import io
+          p = "merge_qf_local.py"
+          s = io.open(p, encoding="utf-8").read()
+          pairs = [
+              ("wanger = fetch_wanger()", "wanger = None  # 王二小上游已停用（潇洒单上游）"),
+              ("if len(ordered) < 130:", "if len(ordered) < 60:"),
+          ]
+          for old, new in pairs:
+              assert s.count(old) == 1, "锚点未唯一命中: " + old
+              s = s.replace(old, new)
+          io.open(p, "w", encoding="utf-8", newline="\n").write(s)
+          print("王二小上游已停用，站点门槛 130 → 60")
+          PY
       - name: 生成配置
         env:
           QF_JAR_MODE: local
@@ -46,7 +63,7 @@ jobs:
           names = [x["name"] for x in s]
           keys = [x["key"] for x in s]
           print("站点数", len(s), "spider", d["spider"])
-          assert len(s) >= 120, "站点数异常（<120）"
+          assert len(s) >= 60, "站点数异常（<60）"
           assert len(keys) == len(set(keys)), "重复 key"
           assert d["spider"] == "clan://localhost/tvbox/qf.jar", "spider 异常"
           assert all(x.get("jar") for x in s), "有站点缺 jar"
@@ -58,10 +75,10 @@ jobs:
           assert k4, "没有任何 4K 站"
           assert k4[0] == 6, f"4K 未紧接线路包更新，首条在 index {k4[0]}"
           assert k4 == list(range(k4[0], k4[-1] + 1)), "4K 未连续成块"
-          allowed = {"clan://localhost/tvbox/qf.jar", "clan://localhost/tvbox/xiaosa.jar",
-                     "clan://localhost/tvbox/wangerxiao.jar"}
+          allowed = {"clan://localhost/tvbox/qf.jar", "clan://localhost/tvbox/xiaosa.jar"}
           bad_jar = [f"{x['name']}={x['jar']}" for x in s if x["jar"] not in allowed]
           assert not bad_jar, f"非法 jar: {bad_jar[:3]}"
+          assert not any("wangerxiao" in x["jar"] for x in s), "仍有站点挂 wangerxiao.jar（王二小没停干净）"
           kept = [x["name"] for x in s if not x["jar"].endswith("qf.jar")]
           assert len(kept) <= 12, f"保留原 jar 过多({len(kept)}): {kept[:5]}"
           qf = len(s) - len(kept)
@@ -75,6 +92,7 @@ jobs:
                     "观影", "观映", "盘库", "蜗牛")
           hit = [n for n in names if any(b in n for b in banned)]
           assert not hit, f"非影视站没屏干净: {hit[:5]}"
+          assert not any("秒播" in n for n in names), "王二小秒播站没停干净"
           print(f"校验通过: {len(s)} 站，4K {len(k4)} 个（第 7-{6 + len(k4)} 位），{qf} 站挂 qf.jar，{len(kept)} 站保留原 jar，无重名")
           PY
       - name: 提交
