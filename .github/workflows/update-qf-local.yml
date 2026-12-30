@@ -1,5 +1,7 @@
 name: 秋风影视本地包（云端每日兜底）
-# 潇洒单上游版：王二小放牛娃上游已停用，云端与电脑端产出口径一致（约 87 站）
+# 潇洒单上游版：王二小放牛娃上游已停用，云端与电脑端产出口径一致（约 86 站）
+# 框架站 4 个：秋风线路 / 配置 • 中心 / 我的 • 网盘 / 本地 • 视频，之后是「🔄 线路包更新」
+# 「网盘 • 配置」（Wexconfig / csp_PanConfigGuard）属王二小那套，与配置中心重复，已下线
 # 每天 05:00（北京）= 21:00 UTC 先兜底生成一份，避免与电脑端 06:00 推送撞车
 # 电脑端 06:00 跑完直接覆盖 tvbox_local.json，当天最终以电脑端产出为准；电脑没开机也不会断更
 # 秋风影视「🔄 线路包更新」硬编码拉的就是这份文件
@@ -67,13 +69,15 @@ jobs:
           assert len(keys) == len(set(keys)), "重复 key"
           assert d["spider"] == "clan://localhost/tvbox/qf.jar", "spider 异常"
           assert all(x.get("jar") for x in s), "有站点缺 jar"
-          head = ["秋风线路", "配置 • 中心", "我的 • 网盘", "网盘 • 配置", "本地 • 视频"]
-          assert names[:5] == head, f"前 5 站不符: {names[:5]}"
-          assert "线路包更新" in names[5], f"第 6 站应为线路包更新: {names[5]}"
-          assert all(k in keys for k in ("MyPan", "Wexconfig")), "缺 我的 • 网盘 / 网盘 • 配置"
+          head = ["秋风线路", "配置 • 中心", "我的 • 网盘", "本地 • 视频"]
+          assert names[:4] == head, f"前 4 站不符: {names[:4]}"
+          assert "线路包更新" in names[4], f"第 5 站应为线路包更新: {names[4]}"
+          assert "MyPan" in keys, "缺 我的 • 网盘"
+          assert "Wexconfig" not in keys, "网盘 • 配置（Wexconfig）应已随王二小下线"
+          assert "网盘 • 配置" not in names, "仍存在「网盘 • 配置」重复项"
           k4 = [i for i, n in enumerate(names) if re.search("4k", n, re.I)]
           assert k4, "没有任何 4K 站"
-          assert k4[0] == 6, f"4K 未紧接线路包更新，首条在 index {k4[0]}"
+          assert k4[0] == 5, f"4K 未紧接线路包更新，首条在 index {k4[0]}"
           assert k4 == list(range(k4[0], k4[-1] + 1)), "4K 未连续成块"
           allowed = {"clan://localhost/tvbox/qf.jar", "clan://localhost/tvbox/xiaosa.jar"}
           bad_jar = [f"{x['name']}={x['jar']}" for x in s if x["jar"] not in allowed]
@@ -93,7 +97,7 @@ jobs:
           hit = [n for n in names if any(b in n for b in banned)]
           assert not hit, f"非影视站没屏干净: {hit[:5]}"
           assert not any("秒播" in n for n in names), "王二小秒播站没停干净"
-          print(f"校验通过: {len(s)} 站，4K {len(k4)} 个（第 7-{6 + len(k4)} 位），{qf} 站挂 qf.jar，{len(kept)} 站保留原 jar，无重名")
+          print(f"校验通过: {len(s)} 站，4K {len(k4)} 个（第 6-{5 + len(k4)} 位），{qf} 站挂 qf.jar，{len(kept)} 站保留原 jar，无重名")
           PY
       - name: 提交
         run: |
