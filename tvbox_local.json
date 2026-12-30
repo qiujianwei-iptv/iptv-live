@@ -1386,55 +1386,6 @@
       "filterable": 0,
       "timeout": 60,
       "jar": "clan://localhost/tvbox/qf.jar"
-    },
-    {
-      "key": "88看球",
-      "name": "秋风·88",
-      "type": 3,
-      "api": "csp_Sports88",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "style": {
-        "type": "list"
-      },
-      "jar": "clan://localhost/tvbox/qf.jar"
-    },
-    {
-      "key": "小学课堂",
-      "name": "秋风·小学",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "ext": {
-        "json": "https://pizazz.us.ci/education/json/XXKT.json",
-        "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
-      },
-      "style": {
-        "type": "rect",
-        "ratio": 1.618
-      },
-      "jar": "clan://localhost/tvbox/qf.jar"
-    },
-    {
-      "key": "初中课堂",
-      "name": "秋风·初中",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "ext": {
-        "json": "https://pizazz.us.ci/education/json/CZKT.json",
-        "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
-      },
-      "style": {
-        "type": "rect",
-        "ratio": 1.618
-      },
-      "jar": "clan://localhost/tvbox/qf.jar"
     }
   ]
 }
