@@ -47,7 +47,7 @@ jobs:
           git config user.name "qf-local-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A tvbox_local.json jar_watch.json
-          # 只有「已暂存内容」真的有变化才提交；否则 git commit 会因 nothing added to commit 直接退出 1（以前就是这么挂的）
+          # 只有「已暂存内容」真的有变化才提交，否则 git commit 会因 nothing added to commit 退出 1
           if git diff --cached --quiet; then
             echo "tvbox_local.json 与云端一致，今天没变化，不提交"
             exit 0
@@ -66,11 +66,3 @@ jobs:
           done
           echo "三次推送均失败"
           exit 1
-      - name: 心跳（临时，验证推送链路）
-        run: |
-          set -e
-          date -u '+%Y-%m-%d %H:%M UTC' > qf_heartbeat.txt
-          git add qf_heartbeat.txt
-          git diff --cached --quiet && exit 0
-          git commit -m "心跳 $(date -u '+%Y-%m-%d %H:%M UTC')"
-          git push origin HEAD:refs/heads/main
