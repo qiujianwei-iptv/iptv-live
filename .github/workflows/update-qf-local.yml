@@ -2,7 +2,7 @@ name: 秋风影视本地包（云端每日兜底）
 # 潇洒单上游版：王二小放牛娃上游已停用，云端与电脑端产出口径一致（约 83 站）
 # 框架站 4 个：秋风线路 / 配置 • 中心 / 我的 • 网盘 / 本地 • 视频，之后是「🔄 线路包更新」
 # 「网盘 • 配置」（Wexconfig / csp_PanConfigGuard）属王二小那套，与配置中心重复，运行时直接从源里删掉
-# py 站不再整体屏蔽（秋风壳支持本地/网络 py），与电脑端同口径；坏站靠名字进屏蔽清单
+# py 站不再整体屏蔽：秋风壳支持本地/网络 py（AES-GCM、py_ 别名、相对路径都补过），与电脑端同口径；坏站靠名字进屏蔽清单
 # 屏蔽清单与电脑端 _base\屏蔽清单.txt 同口径（含课堂/教育/看球）
 # 每天 05:00（北京）= 21:00 UTC 先兜底生成一份，避免与电脑端 06:00 推送撞车
 # 电脑端 06:00 跑完直接覆盖 tvbox_local.json，当天最终以电脑端产出为准；电脑没开机也不会断更
@@ -43,7 +43,7 @@ jobs:
           p = "merge_qf_local.py"
           s = io.open(p, encoding="utf-8").read()
 
-          # 1) 删掉 FIXED_SITES 里的 Wexconfig 条目（它的字典跨两行，成对删）
+          # 1) 删掉 FIXED_SITES 里的 Wexconfig 条目（字典跟两行，成对删）
           lines = s.split("\n")
           out, skip = [], 0
           for l in lines:
@@ -57,7 +57,7 @@ jobs:
           s = "\n".join(out)
           assert '"key": "Wexconfig"' not in s, "Wexconfig 条目未删干净"
 
-          # 2) py 站放行：不再因为 api 是 py 就剔除
+          # 2) py 站放行：不再因为 api 是 py 就剔除（与电脑端同口径）
           old_py = '    if PY_EXT_RE.search(api) or PY_API_RE.search(api):\n        return "py站(网络py壳不支持)"'
           new_py = '    # py 站不再整体屏蔽（秋风壳支持本地/网络 py，坏站靠名字进屏蔽清单）'
           assert s.count(old_py) == 1, "py 屏蔽锚点未唯一命中"
@@ -99,6 +99,7 @@ jobs:
           assert len(s) >= 60, "站点数异常（<60）"
           assert len(keys) == len(set(keys)), "重复 key"
           assert d["spider"] == "clan://localhost/tvbox/qf.jar", "spider 异常"
+          assert all(x.get("jar") for x in s), "有站点缺 jar"
           head = ["秋风线路", "配置 • 中心", "我的 • 网盘", "本地 • 视频"]
           assert names[:4] == head, f"前 4 站不符: {names[:4]}"
           assert "线路包更新" in names[4], f"第 5 站应为线路包更新: {names[4]}"
@@ -132,6 +133,7 @@ jobs:
           PY
       - name: 提交
         run: |
+          set -e
           git config user.name "qf-local-bot"
           git config user.email "actions@users.noreply.github.com"
           git add tvbox_local.json
@@ -142,4 +144,15 @@ jobs:
           fi
           N=$(python -c "import json;print(len(json.load(open('tvbox_local.json',encoding='utf-8'))['sites']))")
           git commit -m "云端本地包：${N} 站 $(date -u '+%Y-%m-%d %H:%M UTC')"
-          git push
+          for i in 1 2 3; do
+            if git push origin HEAD:refs/heads/main; then
+              echo "推送成功（第 $i 次）"
+              exit 0
+            fi
+            echo "推送失败，拉取最新后重试（第 $i 次）"
+            git fetch origin main || true
+            git rebase origin/main || git rebase --abort || true
+            sleep 5
+          done
+          echo "三次推送均失败"
+          exit 1
