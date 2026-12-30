@@ -1,13 +1,10 @@
 name: 秋风影视本地包（云端每日兜底）
 # 潇洒单上游版：王二小放牛娃上游已停用，云端与电脑端产出口径一致（约 83 站）
 # 框架站 4 个：秋风线路 / 配置 • 中心 / 我的 • 网盘 / 本地 • 视频，之后是「🔄 线路包更新」
-# 「网盘 • 配置」（Wexconfig / csp_PanConfigGuard）属王二小那套，与配置中心重复，运行时直接从源里删掉
-# py 站不再整体屏蔽：秋风壳支持本地/网络 py（AES-GCM、py_ 别名、相对路径都补过），与电脑端同口径；坏站靠名字进屏蔽清单
-# 屏蔽清单与电脑端 _base\屏蔽清单.txt 同口径（含课堂/教育/看球）
-# 每天 05:00（北京）= 21:00 UTC 先兜底生成一份，避免与电脑端 06:00 推送撞车
-# 电脑端 06:00 跑完直接覆盖 tvbox_local.json，当天最终以电脑端产出为准；电脑没开机也不会断更
-# 秋风影视「🔄 线路包更新」硬编码拉的就是这份文件
-# 命名统一：「清爽·/放牛·」一律改成「秋风·」，与电脑端产出一致
+# 运行期补丁看 qf_patch.py（停王二小、删 Wexconfig、py 放行、补课堂|教育|看球）
+# 校验看 qf_verify.py（与电脑端同一套规则，不合格直接失败、不提交）
+# 每天 05:00（北京）= 21:00 UTC 先兜底生成一份，避开电脑端 06:00 推送；电脑没开机也不会断更
+# 秋风影视「🔄 线路包更新」硬编码拉的就是这份 tvbox_local.json
 # 手动重跑：改一下 trigger-qf-local.txt 提交，或在 Actions 页面点 Run workflow
 on:
   schedule:
@@ -36,110 +33,23 @@ jobs:
         run: |
           sed -i 's/"清爽·"/"秋风·"/g; s/"放牛·"/"秋风·"/g' merge_qf_local.py
           echo "秋风· 出现 $(grep -c '秋风·' merge_qf_local.py) 处"
-      - name: 停用王二小、下线「网盘 • 配置」、放行 py、补屏蔽词
-        run: |
-          python - <<'PY'
-          import io
-          p = "merge_qf_local.py"
-          s = io.open(p, encoding="utf-8").read()
-
-          # 1) 删掉 FIXED_SITES 里的 Wexconfig 条目（字典跟两行，成对删）
-          lines = s.split("\n")
-          out, skip = [], 0
-          for l in lines:
-              if skip:
-                  skip -= 1
-                  continue
-              if '"key": "Wexconfig"' in l:
-                  skip = 1
-                  continue
-              out.append(l)
-          s = "\n".join(out)
-          assert '"key": "Wexconfig"' not in s, "Wexconfig 条目未删干净"
-
-          # 2) py 站放行：不再因为 api 是 py 就剔除（与电脑端同口径）
-          old_py = '    if PY_EXT_RE.search(api) or PY_API_RE.search(api):\n        return "py站(网络py壳不支持)"'
-          new_py = '    # py 站不再整体屏蔽（秋风壳支持本地/网络 py，坏站靠名字进屏蔽清单）'
-          assert s.count(old_py) == 1, "py 屏蔽锚点未唯一命中"
-          s = s.replace(old_py, new_py)
-
-          # 3) 非影视屏蔽补一条：课堂 / 教育 / 看球（与电脑端清单同步）
-          old_cat = 're.compile(r"舞曲|跳舞|荐片|急救|少儿|呦呦|蜻蜓|养生|高中"),'
-          new_cat = old_cat + '\n    re.compile(r"课堂|教育|看球"),'
-          assert s.count(old_cat) == 1, "屏蔽分类锚点未唯一命中"
-          s = s.replace(old_cat, new_cat)
-
-          # 4) 停王二小、降门槛、框架站数 5 → 4
-          pairs = [
-              ("wanger = fetch_wanger()", "wanger = None  # 王二小上游已停用（潇洒单上游）"),
-              ("if len(ordered) < 130:", "if len(ordered) < 60:"),
-              ("FIXED_HEAD = 5", "FIXED_HEAD = 4"),
-          ]
-          for old, new in pairs:
-              assert s.count(old) == 1, "锚点未唯一命中: " + old
-              s = s.replace(old, new)
-          io.open(p, "w", encoding="utf-8", newline="\n").write(s)
-          print("王二小停用；Wexconfig 已删；py 放行；补 课堂|教育|看球；门槛 130→60；FIXED_HEAD 5→4")
-          PY
+      - name: 打补丁（停王二小 / 删 Wexconfig / py 放行 / 补屏蔽词）
+        run: python qf_patch.py
       - name: 生成配置
         env:
           QF_JAR_MODE: local
-        run: |
-          set -o pipefail
-          python merge_qf_local.py
+        run: python merge_qf_local.py
       - name: 校验
-        run: |
-          python - <<'PY'
-          import json, re
-          d = json.load(open("tvbox_local.json", encoding="utf-8"))
-          s = d["sites"]
-          names = [x["name"] for x in s]
-          keys = [x["key"] for x in s]
-          print("站点数", len(s), "spider", d["spider"])
-          assert len(s) >= 60, "站点数异常（<60）"
-          assert len(keys) == len(set(keys)), "重复 key"
-          assert d["spider"] == "clan://localhost/tvbox/qf.jar", "spider 异常"
-          assert all(x.get("jar") for x in s), "有站点缺 jar"
-          head = ["秋风线路", "配置 • 中心", "我的 • 网盘", "本地 • 视频"]
-          assert names[:4] == head, f"前 4 站不符: {names[:4]}"
-          assert "线路包更新" in names[4], f"第 5 站应为线路包更新: {names[4]}"
-          assert "MyPan" in keys, "缺 我的 • 网盘"
-          assert "Wexconfig" not in keys, "网盘 • 配置（Wexconfig）应已下线"
-          assert "网盘 • 配置" not in names, "仍存在「网盘 • 配置」重复项"
-          k4 = [i for i, n in enumerate(names) if re.search("4k", n, re.I)]
-          assert k4, "没有任何 4K 站"
-          assert k4[0] == 5, f"4K 未紧接线路包更新，首条在 index {k4[0]}"
-          assert k4 == list(range(k4[0], k4[-1] + 1)), "4K 未连续成块"
-          allowed = {"clan://localhost/tvbox/qf.jar", "clan://localhost/tvbox/xiaosa.jar"}
-          bad_jar = [f"{x['name']}={x['jar']}" for x in s if x["jar"] not in allowed]
-          assert not bad_jar, f"非法 jar: {bad_jar[:3]}"
-          assert not any("wangerxiao" in x["jar"] for x in s), "仍有站点挂 wangerxiao.jar（王二小没停干净）"
-          kept = [x["name"] for x in s if not x["jar"].endswith("qf.jar")]
-          assert len(kept) <= 12, f"保留原 jar 过多({len(kept)}): {kept[:5]}"
-          qf = len(s) - len(kept)
-          norm = [re.sub(r"[^\u4e00-\u9fa5A-Za-z0-9]", "", re.sub(r"(?i)4k", "", re.sub(r"^(清爽|放牛|秋风)·", "", n))) for n in names]
-          dup = {x for x in norm if norm.count(x) > 1 and x}
-          assert not dup, f"同名线路未去重: {sorted(dup)[:5]}"
-          banned = ("听书", "有声书", "评书", "相声", "小品", "儿歌", "儿童",
-                    "体育", "NBA", "足球", "篮球", "赛事", "音乐", "歌曲", "KTV", "演唱会",
-                    "戏曲", "京剧", "越剧", "豫剧", "黄梅", "评剧",
-                    "舞曲", "跳舞", "荐片", "急救", "少儿", "呦呦", "蜻蜓", "养生", "高中",
-                    "课堂", "教育", "看球",
-                    "观影", "观映", "盘库", "蜗牛")
-          hit = [n for n in names if any(b in n for b in banned)]
-          assert not hit, f"非影视站没屏干净: {hit[:5]}"
-          assert not any("秒播" in n for n in names), "王二小秒播站没停干净"
-          print(f"校验通过: {len(s)} 站，4K {len(k4)} 个（第 6-{5 + len(k4)} 位），{qf} 站挂 qf.jar，{len(kept)} 站保留原 jar，无重名")
-          PY
+        run: python qf_verify.py
       - name: 提交
         run: |
           set -e
           git config user.name "qf-local-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add tvbox_local.json
-          [ -f jar_watch.json ] && git add jar_watch.json || true
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "本次无变化，跳过提交"
+          git add -A tvbox_local.json jar_watch.json
+          # 只有「已暂存内容」真的有变化才提交；否则 git commit 会因 nothing added to commit 直接退出 1（以前就是这么挂的）
+          if git diff --cached --quiet; then
+            echo "tvbox_local.json 与云端一致，今天没变化，不提交"
             exit 0
           fi
           N=$(python -c "import json;print(len(json.load(open('tvbox_local.json',encoding='utf-8'))['sites']))")
@@ -156,3 +66,11 @@ jobs:
           done
           echo "三次推送均失败"
           exit 1
+      - name: 心跳（临时，验证推送链路）
+        run: |
+          set -e
+          date -u '+%Y-%m-%d %H:%M UTC' > qf_heartbeat.txt
+          git add qf_heartbeat.txt
+          git diff --cached --quiet && exit 0
+          git commit -m "心跳 $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git push origin HEAD:refs/heads/main
