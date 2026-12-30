@@ -331,19 +331,6 @@
       "jar": "clan://localhost/tvbox/qf.jar"
     },
     {
-      "key": "Wexconfig",
-      "name": "网盘 • 配置",
-      "type": 3,
-      "api": "csp_PanConfigGuard",
-      "searchable": 0,
-      "changeable": 0,
-      "indexs": 0,
-      "style": {
-        "type": "list"
-      },
-      "jar": "clan://localhost/tvbox/qf.jar"
-    },
-    {
       "key": "本地",
       "name": "本地 • 视频",
       "type": 3,
