@@ -2,6 +2,7 @@ name: 秋风影视本地包（云端每日兜底）
 # 潇洒单上游版：王二小放牛娃上游已停用，云端与电脑端产出口径一致（约 83 站）
 # 框架站 4 个：秋风线路 / 配置 • 中心 / 我的 • 网盘 / 本地 • 视频，之后是「🔄 线路包更新」
 # 「网盘 • 配置」（Wexconfig / csp_PanConfigGuard）属王二小那套，与配置中心重复，运行时直接从源里删掉
+# py 站不再整体屏蔽（秋风壳支持本地/网络 py），与电脑端同口径；坏站靠名字进屏蔽清单
 # 屏蔽清单与电脑端 _base\屏蔽清单.txt 同口径（含课堂/教育/看球）
 # 每天 05:00（北京）= 21:00 UTC 先兜底生成一份，避免与电脑端 06:00 推送撞车
 # 电脑端 06:00 跑完直接覆盖 tvbox_local.json，当天最终以电脑端产出为准；电脑没开机也不会断更
@@ -35,7 +36,7 @@ jobs:
         run: |
           sed -i 's/"清爽·"/"秋风·"/g; s/"放牛·"/"秋风·"/g' merge_qf_local.py
           echo "秋风· 出现 $(grep -c '秋风·' merge_qf_local.py) 处"
-      - name: 停用王二小、下线「网盘 • 配置」、补屏蔽词
+      - name: 停用王二小、下线「网盘 • 配置」、放行 py、补屏蔽词
         run: |
           python - <<'PY'
           import io
@@ -56,13 +57,19 @@ jobs:
           s = "\n".join(out)
           assert '"key": "Wexconfig"' not in s, "Wexconfig 条目未删干净"
 
-          # 2) 非影视屏蔽补一条：课堂 / 教育 / 看球（与电脑端清单同步）
+          # 2) py 站放行：不再因为 api 是 py 就剔除
+          old_py = '    if PY_EXT_RE.search(api) or PY_API_RE.search(api):\n        return "py站(网络py壳不支持)"'
+          new_py = '    # py 站不再整体屏蔽（秋风壳支持本地/网络 py，坏站靠名字进屏蔽清单）'
+          assert s.count(old_py) == 1, "py 屏蔽锚点未唯一命中"
+          s = s.replace(old_py, new_py)
+
+          # 3) 非影视屏蔽补一条：课堂 / 教育 / 看球（与电脑端清单同步）
           old_cat = 're.compile(r"舞曲|跳舞|荐片|急救|少儿|呦呦|蜻蜓|养生|高中"),'
           new_cat = old_cat + '\n    re.compile(r"课堂|教育|看球"),'
           assert s.count(old_cat) == 1, "屏蔽分类锚点未唯一命中"
           s = s.replace(old_cat, new_cat)
 
-          # 3) 停王二小、降门槛、框架站数 5 → 4
+          # 4) 停王二小、降门槛、框架站数 5 → 4
           pairs = [
               ("wanger = fetch_wanger()", "wanger = None  # 王二小上游已停用（潇洒单上游）"),
               ("if len(ordered) < 130:", "if len(ordered) < 60:"),
@@ -72,7 +79,7 @@ jobs:
               assert s.count(old) == 1, "锚点未唯一命中: " + old
               s = s.replace(old, new)
           io.open(p, "w", encoding="utf-8", newline="\n").write(s)
-          print("王二小停用；Wexconfig 已删；补 课堂|教育|看球；门槛 130→60；FIXED_HEAD 5→4")
+          print("王二小停用；Wexconfig 已删；py 放行；补 课堂|教育|看球；门槛 130→60；FIXED_HEAD 5→4")
           PY
       - name: 生成配置
         env:
@@ -92,7 +99,6 @@ jobs:
           assert len(s) >= 60, "站点数异常（<60）"
           assert len(keys) == len(set(keys)), "重复 key"
           assert d["spider"] == "clan://localhost/tvbox/qf.jar", "spider 异常"
-          assert all(x.get("jar") for x in s), "有站点缺 jar"
           head = ["秋风线路", "配置 • 中心", "我的 • 网盘", "本地 • 视频"]
           assert names[:4] == head, f"前 4 站不符: {names[:4]}"
           assert "线路包更新" in names[4], f"第 5 站应为线路包更新: {names[4]}"
