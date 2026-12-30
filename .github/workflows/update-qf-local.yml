@@ -3,6 +3,7 @@ name: 秋风影视本地包（云端每日兜底）
 # 框架站 4 个：秋风线路 / 配置 • 中心 / 我的 • 网盘 / 本地 • 视频，之后是「🔄 线路包更新」
 # 运行期补丁看 qf_patch.py（停王二小、删 Wexconfig、py 放行、补课堂|教育|看球）
 # 校验看 qf_verify.py（与电脑端同一套规则，不合格直接失败、不提交）
+# 抓取失败会自动重试 3 次（潇洒上游偶尔抽风）
 # 每天 05:00（北京）= 21:00 UTC 先兜底生成一份，避开电脑端 06:00 推送；电脑没开机也不会断更
 # 秋风影视「🔄 线路包更新」硬编码拉的就是这份 tvbox_local.json
 # 手动重跑：改一下 trigger-qf-local.txt 提交，或在 Actions 页面点 Run workflow
@@ -38,7 +39,18 @@ jobs:
       - name: 生成配置
         env:
           QF_JAR_MODE: local
-        run: python merge_qf_local.py
+        run: |
+          set -e
+          for i in 1 2 3; do
+            if python merge_qf_local.py; then
+              echo "生成成功（第 $i 次）"
+              exit 0
+            fi
+            echo "生成失败，20 秒后重试（第 $i 次）"
+            sleep 20
+          done
+          echo "三次生成均失败（多为潇洒上游临时不可用）"
+          exit 1
       - name: 校验
         run: python qf_verify.py
       - name: 提交
