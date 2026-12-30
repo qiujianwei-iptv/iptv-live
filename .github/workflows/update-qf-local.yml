@@ -1,7 +1,7 @@
 name: 秋风影视本地包（云端每日兜底）
 # 潇洒单上游版：王二小放牛娃上游已停用，云端与电脑端产出口径一致（约 86 站）
 # 框架站 4 个：秋风线路 / 配置 • 中心 / 我的 • 网盘 / 本地 • 视频，之后是「🔄 线路包更新」
-# 「网盘 • 配置」（Wexconfig / csp_PanConfigGuard）属王二小那套，与配置中心重复，已下线
+# 「网盘 • 配置」（Wexconfig / csp_PanConfigGuard）属王二小那套，与配置中心重复，运行时直接从源里删掉
 # 每天 05:00（北京）= 21:00 UTC 先兜底生成一份，避免与电脑端 06:00 推送撞车
 # 电脑端 06:00 跑完直接覆盖 tvbox_local.json，当天最终以电脑端产出为准；电脑没开机也不会断更
 # 秋风影视「🔄 线路包更新」硬编码拉的就是这份文件
@@ -34,21 +34,38 @@ jobs:
         run: |
           sed -i 's/"清爽·"/"秋风·"/g; s/"放牛·"/"秋风·"/g' merge_qf_local.py
           echo "秋风· 出现 $(grep -c '秋风·' merge_qf_local.py) 处"
-      - name: 停用王二小上游（潇洒单上游）
+      - name: 停用王二小上游、下线「网盘 • 配置」
         run: |
           python - <<'PY'
           import io
           p = "merge_qf_local.py"
           s = io.open(p, encoding="utf-8").read()
+
+          # 1) 删掉 FIXED_SITES 里的 Wexconfig 条目（它的字典跨两行，成对删）
+          lines = s.split("\n")
+          out, skip = [], 0
+          for l in lines:
+              if skip:
+                  skip -= 1
+                  continue
+              if '"key": "Wexconfig"' in l:
+                  skip = 1
+                  continue
+              out.append(l)
+          s = "\n".join(out)
+          assert '"key": "Wexconfig"' not in s, "Wexconfig 条目未删干净"
+
+          # 2) 停王二小、降门槛、框架站数 5 → 4
           pairs = [
               ("wanger = fetch_wanger()", "wanger = None  # 王二小上游已停用（潇洒单上游）"),
               ("if len(ordered) < 130:", "if len(ordered) < 60:"),
+              ("FIXED_HEAD = 5", "FIXED_HEAD = 4"),
           ]
           for old, new in pairs:
               assert s.count(old) == 1, "锚点未唯一命中: " + old
               s = s.replace(old, new)
           io.open(p, "w", encoding="utf-8", newline="\n").write(s)
-          print("王二小上游已停用，站点门槛 130 → 60")
+          print("王二小停用；Wexconfig 已删；门槛 130→60；FIXED_HEAD 5→4")
           PY
       - name: 生成配置
         env:
@@ -73,7 +90,7 @@ jobs:
           assert names[:4] == head, f"前 4 站不符: {names[:4]}"
           assert "线路包更新" in names[4], f"第 5 站应为线路包更新: {names[4]}"
           assert "MyPan" in keys, "缺 我的 • 网盘"
-          assert "Wexconfig" not in keys, "网盘 • 配置（Wexconfig）应已随王二小下线"
+          assert "Wexconfig" not in keys, "网盘 • 配置（Wexconfig）应已下线"
           assert "网盘 • 配置" not in names, "仍存在「网盘 • 配置」重复项"
           k4 = [i for i, n in enumerate(names) if re.search("4k", n, re.I)]
           assert k4, "没有任何 4K 站"
